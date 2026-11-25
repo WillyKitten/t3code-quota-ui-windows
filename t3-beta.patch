@@ -1,5 +1,5 @@
 diff --git a/apps/desktop/src/ipc/DesktopIpcHandlers.ts b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
-index fe65edd0ee1e9b9bbff7bd8cc4bbdf7fdd9ccf3a..3ca1f22efa90960095e56505293f4129581784db 100644
+index 9ffc466d5a825183191b2371022b02f97f301e00..130e78b95243373e92aa3fb828189d4ba758274b 100644
 --- a/apps/desktop/src/ipc/DesktopIpcHandlers.ts
 +++ b/apps/desktop/src/ipc/DesktopIpcHandlers.ts
 @@ -1,5 +1,6 @@
@@ -8,8 +8,8 @@ index fe65edd0ee1e9b9bbff7bd8cc4bbdf7fdd9ccf3a..3ca1f22efa90960095e56505293f4129
 +import * as Schema from "effect/Schema";
  
  import { receiveProviderAuthCallback, cancelProviderAuthCallback } from "./methods/providerAuth.ts";
- import * as DesktopIpc from "./DesktopIpc.ts";
-@@ -74,6 +75,9 @@ import {
+ import {
+@@ -80,6 +81,9 @@ import {
    setSnapShotShortcutSuppressed,
  } from "./methods/snapShot.ts";
  import * as PreviewIpc from "./methods/preview.ts";
@@ -19,7 +19,7 @@ index fe65edd0ee1e9b9bbff7bd8cc4bbdf7fdd9ccf3a..3ca1f22efa90960095e56505293f4129
  import * as AppActivationIpc from "./methods/appActivation.ts";
  import * as WebLinksIpc from "./methods/webLinks.ts";
  import {
-@@ -88,8 +92,28 @@ import {
+@@ -94,8 +98,28 @@ import {
    addCliCommandToPath,
  } from "./methods/cliCommand.ts";
  
@@ -172,7 +172,7 @@ index 0000000000000000000000000000000000000000..fbb559a133c81fd2bad172249ab28f21
 +  return result;
 +}
 diff --git a/apps/desktop/src/preload.ts b/apps/desktop/src/preload.ts
-index 280c5ad6c6716e082df03dcae7787ee17ef7d158..60e8997d290604eeb5a226ba1c7fcff704611b72 100644
+index ab472baabe623f8da2eb9637e291092b4aceba32..22e5bbf384339cb48ecd70ecfb204796478fff3d 100644
 --- a/apps/desktop/src/preload.ts
 +++ b/apps/desktop/src/preload.ts
 @@ -32,6 +32,10 @@ function isSnapShotEvent(value: unknown): value is DesktopSnapShotEvent {
@@ -187,7 +187,7 @@ index 280c5ad6c6716e082df03dcae7787ee17ef7d158..60e8997d290604eeb5a226ba1c7fcff7
  // Runs before any app script reads localStorage. See DesktopLegacyLocalStorage.
  try {
 diff --git a/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts b/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts
-index c1f3b72b77f93040f88c9a9eaeea86928afc172c..43f6d7dc2ae25b43a6be9187a4cf520fefc7e04b 100644
+index 3d98f79f8fb8a1eb6fa3e1faf5ee0b81c00aedd0..16b2e0d22f808035cae1eb907377fd8c58859969 100644
 --- a/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts
 @@ -1,4 +1,6 @@
@@ -197,7 +197,7 @@ index c1f3b72b77f93040f88c9a9eaeea86928afc172c..43f6d7dc2ae25b43a6be9187a4cf520f
  import * as NodeServices from "@effect/platform-node/NodeServices";
  import { assert, describe, it } from "@effect/vitest";
  import {
-@@ -31,6 +33,8 @@ import * as TestClock from "effect/testing/TestClock";
+@@ -37,6 +39,8 @@ import * as TestClock from "effect/testing/TestClock";
  import type * as EffectAcpSchema from "effect-acp/compat";
  import * as EffectAcpErrors from "effect-acp/errors";
  
@@ -206,15 +206,15 @@ index c1f3b72b77f93040f88c9a9eaeea86928afc172c..43f6d7dc2ae25b43a6be9187a4cf520f
  import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
  import * as McpProviderSessions from "@t3tools/provider-core/server/McpProviderSessions";
  import * as TestProviderHost from "@t3tools/provider-testing/TestProviderHost";
-@@ -41,7 +45,6 @@ import { ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE } from "../../provider/antigravity
+@@ -48,7 +52,6 @@ import { ANTIGRAVITY_SIGN_IN_REQUIRED_MESSAGE } from "../../provider/antigravity
  import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
  import * as ProviderAdapter from "@t3tools/provider-core/server/ProviderAdapter";
  import { makeTurnInput } from "./AcpAdapterV2.testkit.ts";
 -import type * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
  import {
+   type AntigravityAdapterV2Options,
    type AntigravityAdapterV2RuntimeInput,
-   makeAntigravityAcpAdapterFlavor,
-@@ -499,15 +502,24 @@ describe("AntigravityAdapterV2 client file system", () => {
+@@ -507,15 +510,24 @@ describe("AntigravityAdapterV2 client file system", () => {
          context("fs/read_text_file"),
        ).pipe(Effect.exit);
        assert.isTrue(Exit.isFailure(outsideRead));
@@ -243,8 +243,8 @@ index c1f3b72b77f93040f88c9a9eaeea86928afc172c..43f6d7dc2ae25b43a6be9187a4cf520f
        const viaInsideLink = yield* readTextFile(
          { sessionId: "mock-session-1", path: insideLink },
          context("fs/read_text_file"),
-@@ -2097,3 +2109,456 @@ describe("AntigravityAdapterV2 session system prompt", () => {
-       }).pipe(Effect.provide(layerSession)),
+@@ -3116,3 +3128,456 @@ describe("AntigravityAdapterV2 update_steps checklist", () => {
+     }).pipe(Effect.provide(layerSession)),
    );
  });
 +
@@ -701,19 +701,19 @@ index c1f3b72b77f93040f88c9a9eaeea86928afc172c..43f6d7dc2ae25b43a6be9187a4cf520f
 +  );
 +});
 diff --git a/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.ts b/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.ts
-index 37a859fb774f35f7a8e6773064b493b3c8ddfaa4..feda4f7835404224e7f9d8b4b308bc655556eb85 100644
+index b8174495e28c7dcff62d6257b789757c1649f96e..7364a8bd510704944dceb1d92cdf91488262f035 100644
 --- a/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.ts
-@@ -43,6 +43,8 @@ import {
+@@ -47,6 +47,8 @@ import {
    antigravitySubagentOutput,
    classifyAntigravitySubagentToolCall,
    extractAntigravityUserInputQuestion,
 +  isAntigravityBackgroundCommandTool,
 +  isAntigravityPersistentBackgroundTool,
    makeAntigravityReadRepair,
+   makeAntigravityUpdateStepsPlans,
    makeAntigravityUserInputResponse,
-   normalizeAntigravityToolCall,
-@@ -285,6 +287,13 @@ export function makeAntigravityAcpAdapterFlavor(
+@@ -298,6 +300,13 @@ export function makeAntigravityAcpAdapterFlavor(
      },
      normalizeToolCall: normalizeAntigravityToolCall,
      extractSubagentUpdate: extractAntigravitySubagentUpdate,
@@ -728,10 +728,10 @@ index 37a859fb774f35f7a8e6773064b493b3c8ddfaa4..feda4f7835404224e7f9d8b4b308bc65
      compactViaAdvertisedCommand: true,
      requiresSignIn: isAntigravitySignInRequiredError,
 diff --git a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
-index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0af2bda83 100644
+index 20840670251439d3fcaed0b3cbcfea6097e57407..bf59051313bea8d91dbdc19bf77525b71234bc4e 100644
 --- a/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
 +++ b/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts
-@@ -60,6 +60,8 @@ import {
+@@ -61,6 +61,8 @@ import {
    type SpawnedProcess as ClaudeSpawnedProcess,
    type SDKAssistantMessage,
    type SDKAPIRetryMessage,
@@ -740,9 +740,9 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
    type SDKMessage,
    type SDKRateLimitInfo,
    type SDKResultMessage,
-@@ -94,6 +96,9 @@ import {
- } from "@t3tools/shared/claudeCompaction";
+@@ -96,6 +98,9 @@ import {
  import {
+   type AgentFeedbackMode,
    type ChatAttachment,
 +  type ContextUsageBreakdown,
 +  type ContextUsageCategory,
@@ -750,7 +750,7 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
    PROVIDER_SEND_TURN_MAX_FILE_BYTES,
    ClaudeSettings,
    TrimmedNonEmptyString,
-@@ -298,6 +303,61 @@ function claudeMessageInputTokens(usage: {
+@@ -313,6 +318,61 @@ function claudeMessageInputTokens(usage: {
    );
  }
  
@@ -811,16 +811,16 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
 +
  export function claudeProviderTurnTokenUsage(
    usage: {
-     readonly input_tokens: number;
-@@ -310,6 +370,7 @@ export function claudeProviderTurnTokenUsage(
+     readonly iterations?: SDKAssistantMessage["message"]["usage"]["iterations"] | undefined;
+@@ -326,6 +386,7 @@ export function claudeProviderTurnTokenUsage(
    updatedAt: string,
    autoCompactWindow = "",
    requestedAt?: DateTime.Utc,
 +  contextBreakdown?: ContextUsageBreakdown,
  ) {
-   const inputTokens = claudeMessageInputTokens(usage);
-   const outputTokens = usage.output_tokens;
-@@ -329,6 +390,7 @@ export function claudeProviderTurnTokenUsage(
+   // After an advisor call, the response totals can count the same context twice.
+   const sample = usage.iterations?.findLast((iteration) => iteration.type === "message") ?? usage;
+@@ -348,6 +409,7 @@ export function claudeProviderTurnTokenUsage(
      ...(promptCacheTtlMs === undefined ? {} : { promptCacheTtlMs }),
      ...claudeAutoCompactThreshold(autoCompactWindow, maxTokens),
      ...(promptCacheExpiresAt === undefined ? {} : { promptCacheExpiresAt }),
@@ -828,7 +828,7 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
      updatedAt,
    };
  }
-@@ -759,6 +821,10 @@ export interface ClaudeAgentSdkQuerySession {
+@@ -828,6 +890,10 @@ export interface ClaudeAgentSdkQuerySession {
      ReadonlyArray<ClaudePermissionRule>,
      ClaudeAgentSdkQueryRunnerError
    >;
@@ -839,7 +839,7 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
    readonly interrupt: Effect.Effect<void, ClaudeAgentSdkQueryRunnerError>;
    readonly close: Effect.Effect<void, ClaudeAgentSdkQueryRunnerError>;
  }
-@@ -1853,6 +1919,16 @@ export const layerQueryRunner: Layer.Layer<
+@@ -2031,6 +2097,16 @@ export const layerQueryRunner: Layer.Layer<
                }),
              ),
            ),
@@ -856,7 +856,7 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
          applyFlagSettings: (settings) =>
            Effect.tryPromise({
              try: () => queryRuntime.applyFlagSettings(settings),
-@@ -6451,6 +6527,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
+@@ -6786,6 +6862,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
            context: ActiveClaudeTurnContext,
            usage: ClaudeMessageUsage | number,
            requestStarted = false,
@@ -864,7 +864,7 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
          ) {
            const now = yield* DateTime.now;
            // Only message_start marks the request start; an assistant snapshot
-@@ -6463,6 +6540,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
+@@ -6798,6 +6875,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
                    usedTokens: usage,
                    maxTokens,
                    ...claudeAutoCompactThreshold(context.autoCompactWindow, maxTokens),
@@ -872,17 +872,17 @@ index 3d4b3fdbab981e3f8dc99a66fdd39c85fdb53276..bc006912bbdb992e4a524ff24c8043c0
                    updatedAt: DateTime.formatIso(now),
                  }
                : claudeProviderTurnTokenUsage(
-@@ -6471,6 +6549,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
+@@ -6806,6 +6884,7 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
                    DateTime.formatIso(now),
                    context.autoCompactWindow,
                    context.streamUsage?.requestedAt,
 +                  contextBreakdown,
                  );
-           if (typeof usage !== "number") {
-             if (claudeMessageInputTokens(usage) <= 0) return;
-@@ -12022,13 +12101,31 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
- 
-           if (message.type === "result") {
+           if ("inputTokens" in tokenUsage) {
+             if (tokenUsage.inputTokens <= 0) return;
+@@ -12503,13 +12582,31 @@ export const makeClaudeAdapterV2 = Effect.fn("makeClaudeAdapterV2")(function* (
+               yield* announceMcpSignIns(liveQuery, context);
+             }
              const contextUsage = context.streamUsage?.usage ?? context.compactionTokens;
 -            if (resultsReportingNewContextWindow.has(message) && contextUsage !== undefined) {
 -              yield* emitContextUsage(context, contextUsage);
@@ -1020,12 +1020,12 @@ index b657a2b813feb1c65e09e6927ccf7488e35137d6..009519f5615dd0ddce37efb51ed08bdd
    });
  });
 diff --git a/apps/server/src/provider/acp/AntigravityProtocol.ts b/apps/server/src/provider/acp/AntigravityProtocol.ts
-index ce4daef806babf659bbab0e9f4d3e49c7f513f66..9ed6ac47d78511dd646fa9690a73b851211fa064 100644
+index a80a8993606042779f761ac227e109fb976983b2..d682050f82fe637ec52db2137bd0d57fff6b84ee 100644
 --- a/apps/server/src/provider/acp/AntigravityProtocol.ts
 +++ b/apps/server/src/provider/acp/AntigravityProtocol.ts
-@@ -51,7 +51,12 @@ const decodeToolCallContent = Schema.decodeUnknownOption(AcpWireSchema.ToolCallC
-  */
+@@ -66,7 +66,12 @@ export function antigravityToolOutlivesPrompt(toolCall: AcpToolCallState): boole
  export function antigravityCommandOutlivesPrompt(toolCall: AcpToolCallState): boolean {
+   if (toolCall.title !== undefined && ANTIGRAVITY_SCHEDULE_TITLES.has(toolCall.title)) return false;
    const input = toolCall.data.rawInput;
 -  return toolCall.kind === "execute" && !(Predicate.isObject(input) && input.IsDaemon === true);
 +  if (toolCall.kind !== "execute" || isAntigravityPersistentBackgroundTool(toolCall)) return false;
@@ -1037,7 +1037,7 @@ index ce4daef806babf659bbab0e9f4d3e49c7f513f66..9ed6ac47d78511dd646fa9690a73b851
  }
  
  /** Native questions share the permission method, but their choices are not approvals. */
-@@ -540,3 +545,16 @@ export function antigravitySubagentOutput(toolCall: AcpToolCallState): string |
+@@ -934,3 +939,16 @@ export function antigravitySubagentOutput(toolCall: AcpToolCallState): string |
    const output = toolCall.data.rawOutput;
    return typeof output === "string" && output.trim() ? boundText(output.trim()) : undefined;
  }
@@ -1055,10 +1055,10 @@ index ce4daef806babf659bbab0e9f4d3e49c7f513f66..9ed6ac47d78511dd646fa9690a73b851
 +  return rawInput.IsDaemon === true || rawInput.isDaemon === true || rawInput.is_daemon === true;
 +}
 diff --git a/apps/server/src/usage/UsageLimitSources.ts b/apps/server/src/usage/UsageLimitSources.ts
-index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c193d10128e 100644
+index 21ca1fd39064f145d21e6e2c95c8cc30978ad6b8..b673ed91921819de4b9e9e8e56511e2da38b416e 100644
 --- a/apps/server/src/usage/UsageLimitSources.ts
 +++ b/apps/server/src/usage/UsageLimitSources.ts
-@@ -6,8 +6,8 @@ import {
+@@ -7,8 +7,8 @@ import {
    type ProviderDriverKind,
    type ServerSettings,
    UsageLimitSourceConfig,
@@ -1068,7 +1068,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
    type UsageLimitSourceSnapshot,
  } from "@t3tools/contracts";
  import { resolveServerBackgroundActivitySettings } from "@t3tools/shared/backgroundActivitySettings";
-@@ -29,6 +29,43 @@ import { resolveSettingsSecrets } from "../secrets/settingsSecretValue.ts";
+@@ -34,6 +34,43 @@ import { resolveSettingsSecrets } from "../secrets/settingsSecretValue.ts";
  import * as Settings from "../serverSettings.ts";
  import { windowLimitsModel } from "../provider/claudeUsageLimits.ts";
  import { makeCliproxyApi } from "./cliproxyApi.ts";
@@ -1110,9 +1110,9 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
 +  return [...candidates].filter((origin) => !explicitOrigins.has(origin));
 +}
  
- export class UsageLimitSources extends Context.Service<
-   UsageLimitSources,
-@@ -36,6 +73,7 @@ export class UsageLimitSources extends Context.Service<
+ const decodeHttpQuotaJson = Schema.decodeUnknownEffect(Schema.fromJsonString(HttpQuotaResponse));
+ const decodeHttpQuotaResponse = Effect.fn("UsageLimitSources.decodeHttpQuotaResponse")(function* (
+@@ -68,6 +105,7 @@ export class UsageLimitSources extends Context.Service<
      readonly current: Effect.Effect<ReadonlyArray<UsageLimitSourceSnapshot>>;
      readonly streamChanges: Stream.Stream<ReadonlyArray<UsageLimitSourceSnapshot>>;
      readonly refresh: Effect.Effect<void>;
@@ -1120,7 +1120,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
      readonly consumeResetCredit: (
        input: UsageLimitSourceConsumeResetCreditInput,
      ) => Effect.Effect<ProviderConsumeResetCreditResult, UsageLimitSourceError>;
-@@ -93,9 +131,11 @@ function missingManagementKey(config: UsageLimitSourceConfig): string {
+@@ -127,10 +165,12 @@ function missingManagementKey(config: UsageLimitSourceConfig): string {
      : "Could not read the management key from its secret provider.";
  }
  
@@ -1130,11 +1130,12 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
 +  readonly autoDiscoverLocalMagpie: boolean;
 +}) {
    const api = yield* makeCliproxyApi;
+   const http = yield* HttpClient.HttpClient;
 +  const magpieApi = yield* makeMagpieApi;
    const settingsService = yield* Settings.ServerSettingsService;
    const secrets = yield* SecretResolver.SecretResolver;
    const backgroundPolicy = yield* BackgroundPolicy.BackgroundPolicy;
-@@ -114,6 +154,7 @@ export const make = Effect.gen(function* () {
+@@ -149,6 +189,7 @@ export const make = Effect.gen(function* () {
    const readSource = Effect.fn("UsageLimitSources.readSource")(function* (
      id: UsageLimitSourceId,
      config: UsageLimitSourceConfig,
@@ -1142,10 +1143,10 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
    ) {
      const checkedAt = DateTime.formatIso(yield* DateTime.now);
      const url = URL.parse(config.url);
-@@ -130,6 +171,22 @@ export const make = Effect.gen(function* () {
-       checkedAt,
-     } as const;
-     const managementKey = yield* readManagementKey(config);
+@@ -192,6 +233,22 @@ export const make = Effect.gen(function* () {
+         ? { ...base, accounts: [], quotaAccounts: result.success.accounts }
+         : { ...base, accounts: [], error: "Could not read the HTTP quota source." };
+     }
 +    if (config.kind === "magpie") {
 +      if (managementKey.length === 0 && !isLoopbackUrl(url)) {
 +        return { ...base, accounts: [], error: missingManagementKey(config) };
@@ -1165,7 +1166,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
      if (managementKey.length === 0) {
        return { ...base, accounts: [], error: missingManagementKey(config) };
      }
-@@ -154,20 +211,67 @@ export const make = Effect.gen(function* () {
+@@ -216,20 +273,67 @@ export const make = Effect.gen(function* () {
  
    // Serialize refreshes so slow old-settings reads cannot resurrect removed sources after newer refreshes.
    const refreshLock = yield* Semaphore.make(1);
@@ -1247,7 +1248,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
  
    // Shares the refresh lock so a stale in-flight read cannot overwrite a redemption.
    const consumeResetCredit = Effect.fn("UsageLimitSources.consumeResetCredit")(function* (
-@@ -182,6 +286,11 @@ export const make = Effect.gen(function* () {
+@@ -244,6 +348,11 @@ export const make = Effect.gen(function* () {
          detail: "The usage limit source is missing or disabled.",
        });
      }
@@ -1259,7 +1260,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
      const managementKey = yield* readManagementKey(config);
      if (managementKey.length === 0) {
        return yield* new UsageLimitSourceError({ detail: missingManagementKey(config) });
-@@ -231,6 +340,7 @@ export const make = Effect.gen(function* () {
+@@ -293,6 +402,7 @@ export const make = Effect.gen(function* () {
      current: Ref.get(stateRef),
      consumeResetCredit,
      refresh,
@@ -1267,7 +1268,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
      get streamChanges() {
        return Stream.unwrap(
          Effect.gen(function* () {
-@@ -245,9 +355,13 @@ export const make = Effect.gen(function* () {
+@@ -307,9 +417,13 @@ export const make = Effect.gen(function* () {
    } satisfies UsageLimitSources["Service"];
  });
  
@@ -1282,7 +1283,7 @@ index ff54bb02781a9cfd2cd58998c02c8fa351b29f35..add93aa286858883c0a5513dc5852c19
 +  makeWithOptions({ autoDiscoverLocalMagpie: true }),
 +).pipe(Layer.provide(SecretResolverLayer.layer));
  
- /** A hub answers with a usage limit only when every account it routes the driver to is spent. */
+ /** A hub returns a usage limit only when every account it routes the model to is spent. */
  export function hubPoolResetAt(
 diff --git a/apps/server/src/usage/magpieApi.test.ts b/apps/server/src/usage/magpieApi.test.ts
 new file mode 100644
@@ -1822,10 +1823,10 @@ index 0000000000000000000000000000000000000000..a6e0baa6b931ad2d8514579236842b75
 +  return { readAccounts };
 +});
 diff --git a/apps/server/src/ws.ts b/apps/server/src/ws.ts
-index 7b4c232b92680e2d8f80199b61bfa58484f28d05..7d2d0f719ff314547191a53d7ef382e6312cf017 100644
+index a348af429d03858f3ad294db0dd6a6546561ee93..1cb9f0db2ec80f1b473a67c7867b718d0fc4f45f 100644
 --- a/apps/server/src/ws.ts
 +++ b/apps/server/src/ws.ts
-@@ -2498,7 +2498,9 @@ export const layerWsRpc = (
+@@ -2616,7 +2616,9 @@ export const layerWsRpc = (
              }
              // Await refresh; RPC scope closure would interrupt a fork before the hub answered.
              if (input.instanceId === undefined) {
@@ -1837,10 +1838,10 @@ index 7b4c232b92680e2d8f80199b61bfa58484f28d05..7d2d0f719ff314547191a53d7ef382e6
              let providers = yield* input.cwd !== undefined && input.instanceId !== undefined
                ? providerRegistry.refreshWorkspaceSnapshot({
 diff --git a/apps/web/index.html b/apps/web/index.html
-index 051e3090a5d48f880323cafdb75ae6e9e739e799..357fce3b9326853da1df1522a8a5b2cb43d6f6ff 100644
+index 7f8be6fa934c7776090420a590fcf618f0b73421..a169fd57601400bd6dcda1dec743615d97076d60 100644
 --- a/apps/web/index.html
 +++ b/apps/web/index.html
-@@ -682,7 +682,12 @@
+@@ -691,7 +691,12 @@
      </script>
      <!-- vite.config.ts stamps the web build's channel into this title. -->
      <title>T3 Code</title>
@@ -4854,7 +4855,7 @@ index 0000000000000000000000000000000000000000..a10a82a6dd2a744c0014452da277019a
 +})();
 +
 diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
-index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d81e6b8ddf 100644
+index b720e53e828d0628f8643484370107b9013950b6..e9b1f1004bbfe11355150da4b5d69df6dde015ba 100644
 --- a/apps/web/src/components/ChatView.tsx
 +++ b/apps/web/src/components/ChatView.tsx
 @@ -1,3 +1,4 @@
@@ -4862,7 +4863,7 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
  import { m } from "../i18n/messages";
  import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
  import { useGT, useMessages } from "gt-react";
-@@ -321,6 +322,8 @@ import {
+@@ -332,6 +333,8 @@ import {
  } from "./chat/PanelLayoutControls";
  import type { ExpandedImagePreview } from "./chat/ExpandedImagePreview";
  import { ThreadDetailsPanel } from "./chat/ThreadDetailsPanel";
@@ -4870,8 +4871,8 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
 +import { countThreadToolCalls, deriveTurnTelemetryIndex } from "./chat/turnTelemetry";
  import { NoActiveThreadState } from "./NoActiveThreadState";
  import {
-   resolveEffectiveEnvMode,
-@@ -1452,6 +1455,23 @@ export default function ChatView(props: ChatViewProps) {
+   offersWorkspaceModes,
+@@ -1515,6 +1518,23 @@ export default function ChatView(props: ChatViewProps) {
            activeThread?.latestRun?.runId ?? "",
            activePendingApproval?.requestId ?? activePendingUserInput?.requestId ?? "",
          ].join(":");
@@ -4895,7 +4896,7 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
    const {
      banner: usageLimitsBanner,
      offered: usageLimitsOffered,
-@@ -1535,6 +1555,9 @@ export default function ChatView(props: ChatViewProps) {
+@@ -1597,6 +1617,9 @@ export default function ChatView(props: ChatViewProps) {
      activeThreadLiveTokenUsage,
      activeProviderThread,
    );
@@ -4905,7 +4906,7 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
    const pendingBackgroundTasks = deriveThreadPendingBackgroundTasks(serverProjection);
    const activeWorkStartedAt =
      deriveActiveWorkStartedAt(activeActivityRun, activeRuntime, localDispatchStartedAt) ??
-@@ -1824,6 +1847,28 @@ export default function ChatView(props: ChatViewProps) {
+@@ -1922,6 +1945,28 @@ export default function ChatView(props: ChatViewProps) {
        isGitRepo,
        showEnvironmentIndicator: showComposerEnvironmentIndicator,
      });
@@ -4934,7 +4935,7 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
    const terminalShortcutLabelOptions = {
      context: {
        terminalFocus: true,
-@@ -3438,6 +3483,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3587,6 +3632,7 @@ export default function ChatView(props: ChatViewProps) {
              ) : null}
              {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
              {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
@@ -4942,15 +4943,15 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
              <ChatHeader
                activeThreadEnvironmentId={activeThread.environmentId}
                activeThreadId={activeThread.id}
-@@ -3552,6 +3598,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3706,6 +3752,7 @@ export default function ChatView(props: ChatViewProps) {
                    footer={timelineFooter}
                    listRef={legendListRef}
                    runs={serverProjection?.runs ?? []}
 +                  turnTelemetry={turnTelemetryIndex}
                    latestRun={activeActivityRun}
+                   usageLimitRunId={usageLimitRunId}
                    announcedRun={announcedRun(activeActivityRun, serverProjection?.runs ?? [])}
-                   detailBehindShell={isDetailBehindShell(
-@@ -3667,7 +3714,9 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3820,7 +3867,9 @@ export default function ChatView(props: ChatViewProps) {
                    >
                      <ChildThreadApprovals threadRef={activeThreadRef} />
                      <div className="relative">
@@ -4961,7 +4962,7 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
                          <ComposerSurface.Host
                            inert={queuedRunEdit.isSaving}
                            aria-busy={queuedRunEdit.isSaving}
-@@ -3902,22 +3951,119 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4063,24 +4112,121 @@ export default function ChatView(props: ChatViewProps) {
                                    }
                                    availableEnvironments={logicalProjectEnvironments}
                                    {...(isServerThread
@@ -5006,9 +5007,11 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
 -                                          <ComposerContextPermissions
 -                                            environmentId={environmentId}
 -                                            runtimeMode={runtimeMode}
--                                            supportedRuntimeModes={
--                                              activeProviderStatus?.supportedRuntimeModes
--                                            }
+-                                            supportedRuntimeModes={draftSupportedRuntimeModes(
+-                                              activeProviderStatus?.supportedRuntimeModes,
+-                                              multipleModelSelections,
+-                                              providerStatuses,
+-                                            )}
 -                                            onRuntimeModeChange={handleRuntimeModeChangeStable}
 -                                          />
 +                                          <div className="flex shrink-0 items-center gap-1.5">
@@ -5046,9 +5049,11 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
 +                                            <ComposerContextPermissions
 +                                              environmentId={environmentId}
 +                                              runtimeMode={runtimeMode}
-+                                              supportedRuntimeModes={
-+                                                activeProviderStatus?.supportedRuntimeModes
-+                                              }
++                                              supportedRuntimeModes={draftSupportedRuntimeModes(
++                                                activeProviderStatus?.supportedRuntimeModes,
++                                                multipleModelSelections,
++                                                providerStatuses,
++                                              )}
 +                                              onRuntimeModeChange={handleRuntimeModeChangeStable}
 +                                            />
 +                                          </div>
@@ -5090,10 +5095,11 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
                            </div>
                          </div>
                        </ComposerSurface.Shell>
-@@ -4025,9 +4171,21 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4189,10 +4335,21 @@ export default function ChatView(props: ChatViewProps) {
                    onDeleteProjectScript={deleteProjectScriptStable}
                    usage={{
                      providerInstanceId: activeProviderInstanceId,
+-                    model: activeUsageModel,
 +                    activeModel: activeTelemetryModel,
                      providers: providerStatuses,
                      sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
@@ -5113,7 +5119,7 @@ index 128f3b16d1ddeb1e82ddf85e2e6eea82036eb494..320d2c0eaa2b6989aacd9b4d3c0620d8
                  />
  
 diff --git a/apps/web/src/components/chat/ComposerModelEffort.tsx b/apps/web/src/components/chat/ComposerModelEffort.tsx
-index 1d0227c0f6482714cddeafbea8d87a7131a2caad..473fb173bcdabfbe65b998b3861cc0796b62e330 100644
+index b5d5a519a3410b29e00b7da23a0c8f482e2ae162..986ea2c88764f7f7f7bc689902e67ac365aa5b2c 100644
 --- a/apps/web/src/components/chat/ComposerModelEffort.tsx
 +++ b/apps/web/src/components/chat/ComposerModelEffort.tsx
 @@ -1,3 +1,4 @@
@@ -5121,7 +5127,7 @@ index 1d0227c0f6482714cddeafbea8d87a7131a2caad..473fb173bcdabfbe65b998b3861cc079
  import {
    buildTraitsTriggerDisplay,
    getDescriptorStringValue,
-@@ -350,18 +351,27 @@ function EffortRows(props: { control: ColumnControl; traits: TraitsSelection; lo
+@@ -363,18 +364,27 @@ function EffortRows(props: { control: ColumnControl; traits: TraitsSelection; lo
            {messages(ULTRATHINK_IN_BODY_NOTE)}
          </div>
        ) : null}
@@ -6295,10 +6301,10 @@ index 0000000000000000000000000000000000000000..7ab831f4d72d481149192a1dd212d2ef
 +  );
 +}
 diff --git a/apps/web/src/components/chat/MessagesTimeline.tsx b/apps/web/src/components/chat/MessagesTimeline.tsx
-index e94c052e40b37f7f06f20112d7c189d80da2fe2c..ef83979610bc7b1d6a7bb9c2ff093184db9d428d 100644
+index 1bd08298ec505ebbb38ab6f7ba5dc719c13399a0..a674eb31b2867b8663dff937818301a6ce4f8e86 100644
 --- a/apps/web/src/components/chat/MessagesTimeline.tsx
 +++ b/apps/web/src/components/chat/MessagesTimeline.tsx
-@@ -101,6 +101,7 @@ import { useMediaQuery } from "~/hooks/useMediaQuery";
+@@ -104,6 +104,7 @@ import { useMediaQuery } from "~/hooks/useMediaQuery";
  import { cn } from "~/lib/utils";
  import { type TimestampFormat } from "@t3tools/contracts/settings";
  import { type HandoffTimelineRun } from "./V2LifecycleRow";
@@ -6306,7 +6312,7 @@ index e94c052e40b37f7f06f20112d7c189d80da2fe2c..ef83979610bc7b1d6a7bb9c2ff093184
  import { TimelineSystemDivider } from "./TimelineSystemDivider";
  
  import { forwardWheelToTimeline } from "./timelineMinimapWheel";
-@@ -330,6 +331,7 @@ interface MessagesTimelineProps {
+@@ -347,6 +348,7 @@ interface MessagesTimelineProps {
    findQuery?: string;
    activeFindMatch?: ThreadFindMatch | null;
    findNavigationId?: number;
@@ -6314,15 +6320,15 @@ index e94c052e40b37f7f06f20112d7c189d80da2fe2c..ef83979610bc7b1d6a7bb9c2ff093184
  }
  
  export function MessagesTimeline(props: MessagesTimelineProps) {
-@@ -423,6 +425,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
+@@ -441,6 +443,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
    emptyPlaceholderInset,
    topFadeEnabled = false,
    historyControls,
 +  turnTelemetry = null,
  }: MessagesTimelineProps) {
    const gt = useGT();
-   const listIdentityKey = displayThreadKey ?? routeThreadKey;
-@@ -1161,6 +1164,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
+   const canvas = useChatCanvas();
+@@ -1186,6 +1189,7 @@ const ConversationTimeline = memo(function ConversationTimeline({
      onWorktreeSetupWorkLocally: onWorktreeSetupWorkLocally ?? null,
      onOpenWorktreeSetupTerminal: onOpenWorktreeSetupTerminal ?? null,
      workGroupViewState,
@@ -6357,10 +6363,10 @@ index 74dae2dc23582985c08ee36dd3d6384cfa3516db..3305ab0cc85833d854613eb96b88917e
            <TooltipTrigger
              render={
 diff --git a/apps/web/src/components/chat/ModelPickerContent.tsx b/apps/web/src/components/chat/ModelPickerContent.tsx
-index f193d46034f5e0c3d0afb0f1e0c778b60a815c4a..43fd5fc7960fc7ad971e955844ad766d4de296ad 100644
+index 59b67580a4b16ceadd4413310b1d1e34d184978b..56e36875e9f1404e03459b55e6064f280e79d7e2 100644
 --- a/apps/web/src/components/chat/ModelPickerContent.tsx
 +++ b/apps/web/src/components/chat/ModelPickerContent.tsx
-@@ -955,27 +955,6 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
+@@ -976,27 +976,6 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
          }
          data-model-picker-content="true"
        >
@@ -6388,7 +6394,7 @@ index f193d46034f5e0c3d0afb0f1e0c778b60a815c4a..43fd5fc7960fc7ad971e955844ad766d
          <Combobox<string, boolean>
            inline
            items={allItemKeys}
-@@ -1119,6 +1098,26 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
+@@ -1140,6 +1119,26 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
                onMouseDown={(e) => e.stopPropagation()}
                onTouchStart={(e) => e.stopPropagation()}
              />
@@ -6415,7 +6421,7 @@ index f193d46034f5e0c3d0afb0f1e0c778b60a815c4a..43fd5fc7960fc7ad971e955844ad766d
  
              <ModelPickerList
                listRef={modelListRef}
-@@ -1194,6 +1193,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
+@@ -1215,6 +1214,7 @@ export const ModelPickerContent = memo(function ModelPickerContent(props: {
                      key={modelKey}
                      index={index}
                      slug={model.slug}
@@ -6424,7 +6430,7 @@ index f193d46034f5e0c3d0afb0f1e0c778b60a815c4a..43fd5fc7960fc7ad971e955844ad766d
                      subProvider={model.subProvider}
                      instanceId={model.instanceId}
 diff --git a/apps/web/src/components/chat/ModelPickerSidebar.tsx b/apps/web/src/components/chat/ModelPickerSidebar.tsx
-index 783c4453fad218bc91f9edeffd701f0d41457e7e..cb62db681ea6f8583a8cd2bec807c1f78bf7abfe 100644
+index 15efbbeae0a9d05b934fef07a4d2b87b414283d9..cb62db681ea6f8583a8cd2bec807c1f78bf7abfe 100644
 --- a/apps/web/src/components/chat/ModelPickerSidebar.tsx
 +++ b/apps/web/src/components/chat/ModelPickerSidebar.tsx
 @@ -1,17 +1,11 @@
@@ -6489,7 +6495,7 @@ index 783c4453fad218bc91f9edeffd701f0d41457e7e..cb62db681ea6f8583a8cd2bec807c1f7
 -    }
 -    setSelectedIndicatorTop(selectedItem.offsetTop + selectedItem.offsetHeight / 2 - 10);
 -  }, [
--    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- Adding, removing or reordering providers moves the selected item, so the indicator re-measures.
+-    // Adding, removing or reordering providers moves the selected item, so the indicator re-measures.
 -    props.instanceEntries,
 -    props.selectedInstanceId,
 -    showFavorites,
@@ -6623,10 +6629,10 @@ index 691e15fdc0e92f3dd514ef0a2f8ffb7aabd502ba..19d3362917409c6e8f0db5d98857429d
        >
          <T>Reset to default</T>
 diff --git a/apps/web/src/components/chat/ThreadDetailsPanel.tsx b/apps/web/src/components/chat/ThreadDetailsPanel.tsx
-index d91c0156e8ca32bb7bffc60c9b6696815f9f286f..8712eb01a6be21a0d9f40152ac8018f2e91209bb 100644
+index 69c3cd7133aff1a6544369e7f00912010f66d9f7..5409d7b6df9aee7d6b0e3ca5114c984bd5f1ddd0 100644
 --- a/apps/web/src/components/chat/ThreadDetailsPanel.tsx
 +++ b/apps/web/src/components/chat/ThreadDetailsPanel.tsx
-@@ -284,10 +284,29 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
+@@ -326,10 +326,29 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                  />
                ) : null}
  
@@ -6659,20 +6665,50 @@ index d91c0156e8ca32bb7bffc60c9b6696815f9f286f..8712eb01a6be21a0d9f40152ac8018f2
                ) : null}
  
                {/* Shown only when no section above has content, so an emptied card can be refilled. */}
+diff --git a/apps/web/src/components/chat/ThreadDetailsUsage.logic.ts b/apps/web/src/components/chat/ThreadDetailsUsage.logic.ts
+index d968638ed65f9cfb14f41852d8d4d2608671e14c..c979c38ee50db81d29612b7b52089e4ec4be732b 100644
+--- a/apps/web/src/components/chat/ThreadDetailsUsage.logic.ts
++++ b/apps/web/src/components/chat/ThreadDetailsUsage.logic.ts
+@@ -66,13 +66,6 @@ export function resolveThreadHttpQuotas(
+   );
+ }
+ 
+-export function nextPoolReset(window: LimitPoolWindow, now: number) {
+-  const pooled = window.members.length > 1;
+-  return (
+-    window.resets.find((reset) => reset.at > now && (!pooled || reset.restoresPercent > 0)) ?? null
+-  );
+-}
+-
+ function hubPool(
+   driver: ServerProvider["driver"],
+   model: string | null,
 diff --git a/apps/web/src/components/chat/ThreadDetailsUsage.tsx b/apps/web/src/components/chat/ThreadDetailsUsage.tsx
-index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b0dea5f6b 100644
+index 3eac602eb5dec540ba98655d9cc0b509f84557eb..016df8c02ddc33e3ad0a6c5d573b0c47eeb7c556 100644
 --- a/apps/web/src/components/chat/ThreadDetailsUsage.tsx
 +++ b/apps/web/src/components/chat/ThreadDetailsUsage.tsx
-@@ -1,300 +1,120 @@
+@@ -1,187 +1,155 @@
++import type { ServerProviderUsageWindow } from "@t3tools/contracts";
++import { type LimitPace, paceOf, paceRemainingPercent, remainingPercent } from "@t3tools/shared/usageLimits";
++import { formatDuration } from "@t3tools/shared/usageLimitsCopy";
++import { Link } from "@tanstack/react-router";
++import { msg, useGT, useMessages } from "gt-react";
++import type { ReactNode } from "react";
++import { usePrimarySettings } from "../../hooks/useSettings";
++import { cn } from "../../lib/utils";
++import { formatUpcomingTimestamp } from "../../timestampFormat";
++import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
++import { resolveThreadHttpQuotas } from "./ThreadDetailsUsage.logic";
  import type {
    ProviderInstanceId,
    ServerProvider,
+-  ServerProviderUsageLimits,
 -  ServerProviderUsageWindow,
    UsageLimitSourceSnapshots,
  } from "@t3tools/contracts";
 -import {
--  collectProviderUsageLimits,
 -  type LimitPace,
+-  type LimitPoolWindow,
 -  paceOf,
 -  paceRemainingPercent,
 -  remainingPercent,
@@ -6693,6 +6729,12 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
 -import { formatContextWindowCompactionMessage } from "./compaction.logic";
 +import { ContextBreakdownCard, ModelQuotaDetailCard } from "./ComposerTelemetryStrip";
  import { ThreadDetailsSection } from "./ThreadDetailsSection";
+-import {
+-  nextPoolReset,
+-  poolSources,
+-  resolveThreadDetailsLimits,
+-  resolveThreadHttpQuotas,
+-} from "./ThreadDetailsUsage.logic";
 -
 -const PACE_LABEL: Record<LimitPace, string> = {
 -  ahead: msg("Ahead of pace"),
@@ -6703,6 +6745,7 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
  
  export interface ThreadDetailsUsageInput {
    readonly providerInstanceId: ProviderInstanceId | null;
+-  readonly model: string | null;
 +  readonly activeModel?: string | null | undefined;
    readonly providers: readonly ServerProvider[];
    readonly sources: UsageLimitSourceSnapshots;
@@ -6721,16 +6764,22 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
  
 -type UsageTone = "error" | "warning" | null;
 -
+-function limitTone(left: number): UsageTone {
+-  if (left <= 10) return "error";
+-  if (left <= 20) return "warning";
+-  return null;
+-}
+-
 -/** The selected provider's limit windows. Each row reads as room left and opens the usage page. */
 +/** Model-granular subscription fuel instruments or API-endpoint notice for the active thread. */
  export function ThreadDetailsUsage({
    providerInstanceId,
+-  model,
 +  activeModel,
    providers,
    sources,
 -}: Omit<ThreadDetailsUsageInput, "contextWindow">) {
 -  const gt = useGT();
--  const m = useMessages();
 +  onRefreshQuota,
 +  isRefreshingQuota = false,
 +}: Pick<
@@ -6744,17 +6793,9 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
 +>) {
    const nowMinute = useNowMinute();
    const now = Date.parse(`${nowMinute}:00Z`);
--  const report =
--    providerInstanceId !== null
--      ? collectProviderUsageLimits(providerInstanceId, providers, sources, now)
--      : null;
--  // Only this instance's data: the report keeps one instance per login, and any other entry may be
--  // a different login or workspace, so fall back to the instance's own snapshot.
--  const limits =
--    report?.accounts.find((entry) => entry.instanceId === providerInstanceId)?.limits ??
--    providers.find((provider) => provider.instanceId === providerInstanceId)?.usageLimits;
--  if (!limits) return null;
--  const notice = limitsNotice(limits, m);
+-  const resolved = resolveThreadDetailsLimits(providerInstanceId, model, providers, sources, now);
+-  const quotas = resolveThreadHttpQuotas(providerInstanceId, sources);
+-  if (!resolved && quotas.length === 0) return null;
 +  const quota = resolveModelQuotaState({
 +    providerInstanceId,
 +    providers,
@@ -6762,7 +6803,8 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
 +    activeModel,
 +    now,
 +  });
-+  if (quota.kind === "none") return null;
++  const httpQuotas = resolveThreadHttpQuotas(providerInstanceId, sources);
++  if (httpQuotas.length === 0 && quota.kind === "none") return null;
  
    return (
      <ThreadDetailsSection
@@ -6772,30 +6814,77 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
        showHeading={false}
      >
 -      <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
--        {notice ? (
--          <UsageRow
--            label={gt("Limits", { $context: "usage limits row label" })}
--            fill={null}
--            tone={null}
--            value={gt("Unavailable")}
--            tooltip={<span className="text-foreground">{notice}</span>}
--            opensUsage
--          />
--        ) : (
--          limits.windows.map((window) => <LimitRow key={window.id} window={window} now={now} />)
--        )}
+-        {resolved?.kind === "pool"
+-          ? resolved.windows.map((window) => <PoolRow key={window.id} window={window} now={now} />)
+-          : resolved &&
+-            (quotas.length === 0 || limitsNotice(resolved.limits) === null) && (
+-              <InstanceRows limits={resolved.limits} now={now} />
+-            )}
+-        {quotas.map(({ key, accountLabel, window }) => (
+-          <LimitRow key={key} window={window} now={now} accountLabel={accountLabel} />
+-        ))}
 +      <div className="px-2.5 py-0.5" data-thread-details-telemetry="usage">
-+        <ModelQuotaDetailCard
++        {quota.kind !== "none" && <ModelQuotaDetailCard
 +          quota={quota}
 +          now={now}
 +          onRefreshQuota={onRefreshQuota}
 +          isRefreshingQuota={isRefreshingQuota}
-+        />
++        />}
++        {httpQuotas.length > 0 && (
++          <div className="grid grid-cols-[auto_minmax(3rem,1fr)_auto] gap-x-3 text-xs">
++            {httpQuotas.map(({key, accountLabel, window}) => <LimitRow key={key} window={window} now={now} accountLabel={accountLabel} />)}
++          </div>
++        )}
        </div>
      </ThreadDetailsSection>
    );
  }
  
+-function InstanceRows({
+-  limits,
+-  now,
++/** Claude Desktop-style segmented context window breakdown in the thread details sidebar. */
++export function ThreadDetailsContext({
++  usage,
++  latestTurn = null,
++  sessionCacheHitPercent = null,
++  sessionCacheTurnCount = 0,
++  turnCount = 0,
++  toolCallCount = 0,
++  skillCount = 0,
++  onCompactContext,
++  compactDisabled = false,
+ }: {
+-  readonly limits: ServerProviderUsageLimits;
+-  readonly now: number;
++  readonly usage: ContextWindowSnapshot;
++  readonly latestTurn?: TurnTelemetrySnapshot | null | undefined;
++  readonly sessionCacheHitPercent?: number | null | undefined;
++  readonly sessionCacheTurnCount?: number | undefined;
++  readonly turnCount?: number | undefined;
++  readonly toolCallCount?: number | undefined;
++  readonly skillCount?: number | undefined;
++  readonly onCompactContext?: (() => void) | undefined;
++  readonly compactDisabled?: boolean | undefined;
+ }) {
+-  const gt = useGT();
+-  const m = useMessages();
+-  const notice = limitsNotice(limits, m);
+-  if (notice) {
+-    return (
+-      <UsageRow
+-        label={gt("Limits", { $context: "usage limits row label" })}
+-        fill={null}
+-        tone={null}
+-        value={gt("Unavailable")}
+-        tooltip={<span className="text-foreground">{notice}</span>}
+-        opensUsage
+-      />
+-    );
+-  }
+-  return limits.windows.map((window) => <LimitRow key={window.id} window={window} now={now} />);
+-}
+-
 -/** The thread's context window. The bar fills as context is used; the tick marks auto-compaction. */
 -export function ThreadDetailsContext({ usage }: { readonly usage: ContextWindowSnapshot }) {
 -  const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
@@ -6812,28 +6901,6 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
 -  const m = useMessages();
 -  const locale = useLocale();
 -  const usedTokens = formatContextWindowTokens(usage.usedTokens);
-+/** Claude Desktop-style segmented context window breakdown in the thread details sidebar. */
-+export function ThreadDetailsContext({
-+  usage,
-+  latestTurn = null,
-+  sessionCacheHitPercent = null,
-+  sessionCacheTurnCount = 0,
-+  turnCount = 0,
-+  toolCallCount = 0,
-+  skillCount = 0,
-+  onCompactContext,
-+  compactDisabled = false,
-+}: {
-+  readonly usage: ContextWindowSnapshot;
-+  readonly latestTurn?: TurnTelemetrySnapshot | null | undefined;
-+  readonly sessionCacheHitPercent?: number | null | undefined;
-+  readonly sessionCacheTurnCount?: number | undefined;
-+  readonly turnCount?: number | undefined;
-+  readonly toolCallCount?: number | undefined;
-+  readonly skillCount?: number | undefined;
-+  readonly onCompactContext?: (() => void) | undefined;
-+  readonly compactDisabled?: boolean | undefined;
-+}) {
    return (
      <ThreadDetailsSection
        headingId="thread-details-context-heading"
@@ -6896,46 +6963,80 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
      </ThreadDetailsSection>
    );
  }
--
--function LimitRow({
--  window,
--  now,
--}: {
--  readonly window: ServerProviderUsageWindow;
--  readonly now: number;
--}) {
+ 
++const PACE_LABEL: Record<LimitPace, string> = {
++  ahead: msg("Ahead of pace"),
++  on: msg("On pace"),
++  under: msg("Under pace"),
++};
++
++type UsageTone = "error" | "warning" | null;
++
++function limitTone(left: number): UsageTone {
++  if (left <= 10) return "error";
++  if (left <= 20) return "warning";
++  return null;
++}
++
+ function LimitRow({
+   window,
+   now,
+@@ -232,66 +200,6 @@ function LimitRow({
+   );
+ }
+ 
+-function PoolRow({ window, now }: { readonly window: LimitPoolWindow; readonly now: number }) {
 -  const gt = useGT();
 -  const m = useMessages();
 -  const timestampFormat = usePrimarySettings((settings) => settings.timestampFormat);
--  const left = remainingPercent(window);
--  const pace = paceOf(window, now);
--  const timeLeft = paceRemainingPercent(window, now);
--  const resetsAt = window.resetsAt ? Date.parse(window.resetsAt) : Number.NaN;
+-  const left = window.remainingPercent;
+-  const accounts = window.members.length;
+-  const from = poolSources(window);
+-  const sourceLabels = [...from.hubs, ...(from.signedIn ? [gt("Signed-in accounts")] : [])];
+-  const next = nextPoolReset(window, now);
+-  const resetsAt = next?.member.window.resetsAt;
+-  const reset =
+-    next && resetsAt
+-      ? {
+-          duration: formatDuration(next.at - now, m),
+-          time: formatUpcomingTimestamp(resetsAt, timestampFormat, now, undefined, m),
+-        }
+-      : null;
 -  return (
 -    <UsageRow
 -      label={window.label}
 -      fill={left}
--      tone={left <= 10 ? "error" : left <= 20 ? "warning" : null}
--      tick={timeLeft}
+-      tone={limitTone(left)}
 -      value={`${left}%`}
 -      ariaValue={gt("{left}% left", { left })}
 -      opensUsage
 -      tooltip={
 -        <>
 -          <span className="text-foreground">
--            {gt("{label}: {left}% left", { label: window.label, left })}
+-            {accounts > 1
+-              ? gt("{label}: {left}% left across {accounts} accounts", {
+-                  label: window.label,
+-                  left,
+-                  accounts,
+-                })
+-              : gt("{label}: {left}% left", { label: window.label, left })}
 -          </span>
--          {pace && timeLeft !== null ? (
+-          {window.pace ? (
+-            <span className="text-muted-foreground">{m(PACE_LABEL[window.pace])}</span>
+-          ) : null}
+-          {next && reset ? (
 -            <span className="text-muted-foreground">
--              {m(PACE_LABEL[pace])} · {gt("{timeLeft}% of the window left", { timeLeft })}
+-              {accounts > 1
+-                ? gt("+{percent}% in {duration} · {time}", {
+-                    percent: next.restoresPercent,
+-                    ...reset,
+-                  })
+-                : gt("Resets in {duration} · {time}", reset)}
 -            </span>
 -          ) : null}
--          {window.resetsAt && resetsAt > now ? (
+-          {sourceLabels.length > 0 ? (
 -            <span className="text-muted-foreground">
--              {gt("Resets in {duration} · {time}", {
--                duration: formatDuration(resetsAt - now, m),
--                time: formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m),
--              })}
+-              {gt("From {sources}", { sources: sourceLabels.join(", ") })}
 -            </span>
 -          ) : null}
 -        </>
@@ -6944,117 +7045,23 @@ index b2e09a35c52642612c29287847349f4ff73be2d6..e9aeb8dfacf9dcd03eb9e4ef8101860b
 -  );
 -}
 -
--/** One label, hairline, and value row; the whole row opens the details tooltip. With `opensUsage` it links to the usage page. */
--function UsageRow({
--  label,
--  fill,
--  tone,
--  tick = null,
--  value,
--  ariaValue = value,
--  tooltip,
--  muted = false,
--  opensUsage = false,
--}: {
--  readonly label: string;
--  /** Bar fill from 0 to 100. Null hides the bar. */
--  readonly fill: number | null;
--  readonly tone: UsageTone;
--  /** A marker on the bar, from 0 to 100. */
--  readonly tick?: number | null;
--  readonly value: string;
--  readonly ariaValue?: string;
--  readonly tooltip: ReactNode;
--  readonly muted?: boolean;
--  readonly opensUsage?: boolean;
--}) {
--  const gt = useGT();
--  const rowProps = {
--    "aria-label": gt("{label}: {value}", { label, value: ariaValue }),
--    className: cn(
--      "col-span-3 grid h-6 grid-cols-subgrid items-center rounded-lg px-2.5 outline-none hover:bg-black/[0.035] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-popup-open:bg-black/[0.035] dark:hover:bg-white/[0.08] dark:data-popup-open:bg-white/[0.08]",
--      opensUsage
--        ? "group cursor-pointer active:bg-black/[0.06] dark:active:bg-white/[0.12]"
--        : "cursor-default",
--    ),
--  };
--  return (
--    <Tooltip>
--      <TooltipTrigger
--        render={
--          opensUsage ? <Link to="/usage" {...rowProps} /> : <div tabIndex={0} {...rowProps} />
--        }
--      >
--        <span className="max-w-28 truncate text-muted-foreground group-hover:text-foreground">
--          {label}
--        </span>
--        {fill !== null ? (
--          <span className="relative h-[3px] rounded-full bg-muted-foreground/30 dark:bg-muted-foreground/20">
--            {fill > 0 ? (
--              <span
--                className={cn(
--                  "absolute inset-y-0 left-0 rounded-full",
--                  tone === "error"
--                    ? "bg-error"
--                    : tone === "warning"
--                      ? "bg-warning"
--                      : muted
--                        ? "bg-muted-foreground"
--                        : "bg-foreground/80",
--                )}
--                style={{ width: `max(${fill}%, 6px)` }}
--              />
--            ) : null}
--            {tick !== null ? (
--              <span
--                aria-hidden
--                className="absolute -top-[3px] h-[9px] w-px -translate-x-1/2 bg-foreground/75"
--                style={{ left: `clamp(0.5px, ${tick}%, calc(100% - 0.5px))` }}
--              />
--            ) : null}
--          </span>
--        ) : null}
--        <span
--          className={cn(
--            // Text-only rows span the bar column so they never widen the shared value column.
--            "text-end font-medium tabular-nums",
--            fill === null && "col-span-2",
--            tone === "error"
--              ? "text-error-foreground"
--              : tone === "warning"
--                ? "text-warning-foreground"
--                : fill === null
--                  ? "text-muted-foreground"
--                  : "text-foreground/80",
--          )}
--        >
--          {value}
--        </span>
--      </TooltipTrigger>
--      {/* Rows sit 8px inside the card; clear its edge instead of overlapping it. */}
--      <TooltipPopup side="left" sideOffset={16}>
--        <div className="flex flex-col gap-0.5">
--          {tooltip}
--          {opensUsage ? <span className="text-muted-foreground">{gt("Open usage")}</span> : null}
--        </div>
--      </TooltipPopup>
--    </Tooltip>
--  );
--}
+ /** One label, hairline, and value row; the whole row opens the details tooltip. With `opensUsage` it links to the usage page. */
+ function UsageRow({
+   label,
 diff --git a/apps/web/src/components/chat/TimelineAssistantRows.tsx b/apps/web/src/components/chat/TimelineAssistantRows.tsx
-index 7f9e4479ae4dd3c33a2f8522a3a8370b0c83c657..978ad6702861e53c259ee7e2a38c1e028607e593 100644
+index 9692bbedad62a2a4f368f44cc082c3798b57a456..528c3afaf982adddd1cf16941f0050255971c1a5 100644
 --- a/apps/web/src/components/chat/TimelineAssistantRows.tsx
 +++ b/apps/web/src/components/chat/TimelineAssistantRows.tsx
-@@ -33,6 +33,8 @@ import { readThreadTurnItems } from "../../state/entities";
+@@ -24,6 +24,8 @@ import { readThreadTurnItems } from "../../state/entities";
  import { useV2ItemSupport } from "../../state/v2ItemSupport";
  import { TimelineRowCtx, TimelineRowActivityCtx, type TimelineRow } from "./timelineRowContext";
  import { MESSAGE_HEADING_LEVEL, MessageAuthorHeading } from "./TimelineRowParts";
 +import { lookupTurnTelemetry } from "./turnTelemetry";
 +import { TurnTelemetryMeta } from "./TurnTelemetryMeta";
- import { useAtomValue } from "@effect/atom-react";
- import { AsyncResult, Atom } from "effect/reactivity";
- import { vcsEnvironment } from "../../state/vcs";
-@@ -231,47 +233,50 @@ function AssistantMessageMeta({
+ 
+ export function AssistantTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "message" }> }) {
+   const ctx = use(TimelineRowCtx);
+@@ -209,47 +211,50 @@ function AssistantMessageMeta({
  }) {
    const ctx = use(TimelineRowCtx);
    const m = useMessages();
@@ -7327,10 +7334,10 @@ index 9f8f05449c550aa1ed2eecc50e889a5f8ac3987d..1aba52d659dde43c5d7a7e58ed53f17c
  
  /** Also clears the retired Labs flag, so Usage and Context return to off. */
 diff --git a/apps/web/src/components/chat/timelineRowContext.ts b/apps/web/src/components/chat/timelineRowContext.ts
-index 6a298fd6de0499eb8dd2531aa6ff07b3554edc3b..5b82bce4169e108423e3120a5388db8352f15335 100644
+index a7e41217d82d512a418831faf21508a2e3b0b980..0154de8381bb342a6a46f693080f1b98340f6276 100644
 --- a/apps/web/src/components/chat/timelineRowContext.ts
 +++ b/apps/web/src/components/chat/timelineRowContext.ts
-@@ -30,6 +30,7 @@ import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./Messages
+@@ -32,6 +32,7 @@ import { type MessagesTimelineRow, type WorkGroupScrollAnchor } from "./Messages
  import { type TimestampFormat } from "@t3tools/contracts/settings";
  import type { TurnItemDetailSource } from "../../state/queries";
  import { type HandoffTimelineRun } from "./V2LifecycleRow";
@@ -7338,7 +7345,7 @@ index 6a298fd6de0499eb8dd2531aa6ff07b3554edc3b..5b82bce4169e108423e3120a5388db83
  
  /**
   * Where an expanded row reads an item's detail and a command's output. The owner's rows read them
-@@ -104,6 +105,7 @@ export interface TimelineRowSharedState {
+@@ -107,6 +108,7 @@ export interface TimelineRowSharedState {
    onWorktreeSetupWorkLocally: (() => void) | null;
    onOpenWorktreeSetupTerminal: ((terminalId: string) => void) | null;
    workGroupViewState: WorkGroupViewState;
@@ -10775,10 +10782,10 @@ index 0000000000000000000000000000000000000000..1e6059c0dc00cadeed66bdf533ec8b91
 +  });
 +}
 diff --git a/apps/web/src/components/settings/AppearanceSettingsPanel.tsx b/apps/web/src/components/settings/AppearanceSettingsPanel.tsx
-index 72fda9150a7b2a5af49b149262d1c204e82915e3..a0ada6f22c3ecfd86dc3e6e9571649f1403b6d0c 100644
+index 1bb96d39c9794dbda0f8473ae61f700038c4bf67..ddaa0ad0db5867e2b525640d34ba46cb27430e7c 100644
 --- a/apps/web/src/components/settings/AppearanceSettingsPanel.tsx
 +++ b/apps/web/src/components/settings/AppearanceSettingsPanel.tsx
-@@ -368,6 +368,7 @@ export function AppearanceSettingsPanel() {
+@@ -417,6 +417,7 @@ export function AppearanceSettingsPanel() {
              // Environment identification's search result lands on this section.
              "appearance-interface",
              searchableSetting("composer-context").id,
@@ -10786,7 +10793,7 @@ index 72fda9150a7b2a5af49b149262d1c204e82915e3..a0ada6f22c3ecfd86dc3e6e9571649f1
            ]}
          >
            <SettingsRow
-@@ -492,6 +493,31 @@ export function AppearanceSettingsPanel() {
+@@ -541,6 +542,31 @@ export function AppearanceSettingsPanel() {
                />
              }
            />
@@ -10819,10 +10826,10 @@ index 72fda9150a7b2a5af49b149262d1c204e82915e3..a0ada6f22c3ecfd86dc3e6e9571649f1
        </SettingsSection>
  
 diff --git a/apps/web/src/components/settings/SettingsPanels.tsx b/apps/web/src/components/settings/SettingsPanels.tsx
-index e0a12417848fa097a20dd7309b5e3c8467a95bf5..0f5b31cd6aa5306596598a7b8c322d6120c3f651 100644
+index 10d4e2c6fab5d0cc55332e0a361a4faa789bee32..af8258ca14f92044fcaba8cc047bd2ce322c9b9d 100644
 --- a/apps/web/src/components/settings/SettingsPanels.tsx
 +++ b/apps/web/src/components/settings/SettingsPanels.tsx
-@@ -556,6 +556,9 @@ export function useSettingsRestore(onRestored?: () => void) {
+@@ -571,6 +571,9 @@ export function useSettingsRestore(onRestored?: () => void) {
      DEFAULT_UNIFIED_SETTINGS.persistComposerContextStrip
        ? [gt("Composer context")]
        : []),
@@ -10832,7 +10839,7 @@ index e0a12417848fa097a20dd7309b5e3c8467a95bf5..0f5b31cd6aa5306596598a7b8c322d61
      ...getChangedTypographySettingLabels(settings, messages),
      ...(settings.diffFilesCollapsed !== DEFAULT_UNIFIED_SETTINGS.diffFilesCollapsed
        ? [gt("Default diff file state")]
-@@ -702,6 +705,7 @@ export function useSettingsRestore(onRestored?: () => void) {
+@@ -721,6 +724,7 @@ export function useSettingsRestore(onRestored?: () => void) {
        inAppNotificationsEnabled: DEFAULT_UNIFIED_SETTINGS.inAppNotificationsEnabled,
        wordWrap: DEFAULT_UNIFIED_SETTINGS.wordWrap,
        persistComposerContextStrip: DEFAULT_UNIFIED_SETTINGS.persistComposerContextStrip,
@@ -10862,10 +10869,10 @@ index f8da21718c2b28327a6b4707577688075c6a86a7..d7d1295f7a475f4615879f8a9a1877a5
              ariaLabel={gt("Reset thread details to default")}
              onClick={() => updateClientSettings(RESET_THREAD_DETAILS_ITEMS)}
 diff --git a/apps/web/src/components/settings/settingsSearch.ts b/apps/web/src/components/settings/settingsSearch.ts
-index 51ac4d7e19add280a237d4f21d97ee6c4d39bdf4..6a3cc2f080545066a318a64335ac6f7f43ceecfc 100644
+index a7629c16be088242f4afecfefa452c9ca31e37f6..3fb2e871a8571e08550fcf4fa1a2852d7dad0958 100644
 --- a/apps/web/src/components/settings/settingsSearch.ts
 +++ b/apps/web/src/components/settings/settingsSearch.ts
-@@ -449,6 +449,12 @@ export const SETTINGS_SEARCH_ITEMS = [
+@@ -468,6 +468,12 @@ export const SETTINGS_SEARCH_ITEMS = [
      title: msg("Composer context"),
      to: "/settings/appearance",
    },
@@ -10879,17 +10886,17 @@ index 51ac4d7e19add280a237d4f21d97ee6c4d39bdf4..6a3cc2f080545066a318a64335ac6f7f
      id: "project-grouping",
      title: msg("Project grouping"),
 diff --git a/apps/web/src/components/usage/UsageLimitsPooled.tsx b/apps/web/src/components/usage/UsageLimitsPooled.tsx
-index 245b3021e4cd2d64b1c38f0e283c20ba21a90885..e96be386044c63c827f6388e59f2a7d387b956f7 100644
+index 144bab9a1a27ba16ea8ad6799fe5a9e087896a4e..c8ae03470e29f4b997474838ab52552f3b34e8c3 100644
 --- a/apps/web/src/components/usage/UsageLimitsPooled.tsx
 +++ b/apps/web/src/components/usage/UsageLimitsPooled.tsx
 @@ -1,3 +1,4 @@
 +import { BurnBadge } from "~/components/quota/stardust.mjs";
  import {
    CHATGPT_USAGE_URL,
-   collectLimitAccounts,
-@@ -604,13 +605,13 @@ function PoolWindowCard({
- }) {
-   const nextRefill = pool.resets.find((reset) => reset.restoresPercent > 0);
+   collectHttpQuotaSources,
+@@ -609,13 +610,13 @@ function PoolWindowCard({
+   const m = useMessages();
+   const nextRefill = pool.resets.find((reset) => reset.at > now && reset.restoresPercent > 0);
    return (
 -    <div className="grid items-center gap-x-6 gap-y-3 rounded-lg border border-border/60 p-4 md:grid-cols-[11rem_minmax(0,1fr)]">
 +    <div className="t3-quota-card grid items-center gap-x-3 gap-y-1.5 rounded-lg border border-border/60 px-3 py-2 grid-cols-[8.5rem_minmax(0,1fr)]">
@@ -10903,7 +10910,7 @@ index 245b3021e4cd2d64b1c38f0e283c20ba21a90885..e96be386044c63c827f6388e59f2a7d3
              {pool.remainingPercent}%
            </span>
            <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-@@ -627,6 +628,7 @@ function PoolWindowCard({
+@@ -637,6 +638,7 @@ function PoolWindowCard({
          ) : null}
        </div>
        <PoolBar pool={pool} color={color} now={now} />
@@ -10911,7 +10918,7 @@ index 245b3021e4cd2d64b1c38f0e283c20ba21a90885..e96be386044c63c827f6388e59f2a7d3
        {description ? (
          <p className="text-xs text-muted-foreground md:col-span-2">{description}</p>
        ) : null}
-@@ -635,23 +637,27 @@ function PoolWindowCard({
+@@ -645,23 +647,27 @@ function PoolWindowCard({
  }
  
  function PoolSection({ pool, now }: { readonly pool: LimitPool; readonly now: number }) {
@@ -10943,7 +10950,7 @@ index 245b3021e4cd2d64b1c38f0e283c20ba21a90885..e96be386044c63c827f6388e59f2a7d3
          const details =
            pool.driver === "cursor" ? cursorUsageWindowDetails(window.id, pool, m) : undefined;
          return (
-@@ -665,6 +671,7 @@ function PoolSection({ pool, now }: { readonly pool: LimitPool; readonly now: nu
+@@ -675,6 +681,7 @@ function PoolSection({ pool, now }: { readonly pool: LimitPool; readonly now: nu
            />
          );
        })}
@@ -10951,21 +10958,22 @@ index 245b3021e4cd2d64b1c38f0e283c20ba21a90885..e96be386044c63c827f6388e59f2a7d3
      </section>
    );
  }
-@@ -680,11 +687,11 @@ export function UsageLimitsPooled({
+@@ -690,12 +697,12 @@ export function UsageLimitsPooled({
    const m = useMessages();
    const [segmentPopover] = useState(() => PopoverCreateHandle<SegmentPayload>());
    const segmentPopoverActions = useRef<PopoverPrimitive.Root.Actions | null>(null);
 -  const pools = collectLimitPools(collectLimitAccounts(presentations), now);
 +  const pools = collectLimitPools(collectLimitAccounts(presentations), now, true);
+   const quotaSources = collectHttpQuotaSources(presentations);
    const notices = collectLimitNotices(presentations, m);
    const externalLinks = collectExternalUsageLinks(presentations, m);
    return (
 -    <div className="flex flex-col gap-8">
 +    <div className="t3-quota-sections flex flex-col gap-3.5">
-       {pools.length === 0 && notices.length === 0 && externalLinks.length === 0 ? (
-         <p className="text-sm text-muted-foreground">
-           <T>No provider on the selected environments reports subscription limits.</T>
-@@ -692,7 +699,7 @@ export function UsageLimitsPooled({
+       {pools.length === 0 &&
+       notices.length === 0 &&
+       externalLinks.length === 0 &&
+@@ -706,7 +713,7 @@ export function UsageLimitsPooled({
        ) : null}
        <SegmentPopoverContext value={segmentPopover}>
          {pools.map((pool) => (
@@ -11004,7 +11012,7 @@ index d2b5dcc6caa0efbc811ec385eeaeb3662095f26a..1d3c8dfb37b2769526cd8cc0691fd7cc
      <span className="text-xs text-muted-foreground">
        <T>
 diff --git a/apps/web/src/components/usage/UsagePage.tsx b/apps/web/src/components/usage/UsagePage.tsx
-index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5d3814bb5 100644
+index 0aa227a146fe5f48f69733e5b9736e4f2df2ae27..ec40b05a2bfc9d3f68ed28615358d838bd3bf555 100644
 --- a/apps/web/src/components/usage/UsagePage.tsx
 +++ b/apps/web/src/components/usage/UsagePage.tsx
 @@ -1,3 +1,4 @@
@@ -11012,7 +11020,7 @@ index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5
  import { ChatGptUsageButton } from "../settings/ChatGptUsageButton";
  import { usesChatGptSharing } from "@t3tools/shared/usageLimits";
  import { RefreshIcon } from "~/components/ui/refresh-icon";
-@@ -10,7 +11,7 @@ import {
+@@ -11,7 +12,7 @@ import {
    type UsageSummaryInput,
  } from "@t3tools/contracts";
  import { CircleAlertIcon, ChevronDownIcon, InfoIcon, SlidersHorizontalIcon } from "lucide-react";
@@ -11021,7 +11029,7 @@ index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5
  import { useEffect, useEffectEvent, useRef, useState } from "react";
  import { settlePromise } from "@t3tools/client-runtime/state/runtime";
  import * as AsyncResult from "effect/reactivity/AsyncResult";
-@@ -179,7 +180,7 @@ export function UsagePage() {
+@@ -180,7 +181,7 @@ export function UsagePage() {
    const keybindings = useAtomValue(primaryServerKeybindingsAtom);
    const hour12 = usePrimarySettings((settings) => resolveHour12(settings.timestampFormat));
    const gt = useGT();
@@ -11030,7 +11038,7 @@ index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5
    const m = useMessages();
    const shortcutTitle = (
      option: (typeof METRIC_OPTIONS)[number] | (typeof WINDOW_OPTIONS)[number],
-@@ -261,7 +262,7 @@ export function UsagePage() {
+@@ -263,7 +264,7 @@ export function UsagePage() {
            if (presentation.connection.phase === "connected" && presentation.serverConfig !== null) {
              return refreshUsageLimits(
                environmentId,
@@ -11039,7 +11047,7 @@ index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5
                automatic,
              );
            }
-@@ -440,6 +441,7 @@ export function UsagePage() {
+@@ -448,6 +449,7 @@ export function UsagePage() {
              </Toggle>
            ))}
          </ToggleGroup>
@@ -11047,7 +11055,7 @@ index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5
          <Button
            onClick={refreshWindow}
            aria-label={showingLimits ? gt("Refresh limits") : gt("Refresh usage")}
-@@ -497,6 +499,7 @@ export function UsagePage() {
+@@ -505,6 +507,7 @@ export function UsagePage() {
              ))}
            </SelectPopup>
          </Select>
@@ -11055,7 +11063,7 @@ index adb05afb92ebb220460ff11023a5d3dcc88dd843..80155391f74bd2a0073088cf9bb62bc5
          <Button
            onClick={refreshWindow}
            aria-label={showingLimits ? gt("Refresh limits") : gt("Refresh usage")}
-@@ -629,7 +632,7 @@ function UsageOverview({
+@@ -637,7 +640,7 @@ function UsageOverview({
    readonly onSelectModel: (key: string) => void;
  }) {
    const gt = useGT();
@@ -11087,19 +11095,19 @@ index b19c479ccd4a3d036be8b1f87cc276e10fbe3c4e..b17d65e0eb7315e367d64f362e8a30dc
    const periods = resolution === "hour" ? hours : days;
    const totals: readonly (DailyTotals | HourlyTotals)[] = resolution === "hour" ? hourly : daily;
 diff --git a/apps/web/src/i18n/runtime.ts b/apps/web/src/i18n/runtime.ts
-index 188d296befd488d6729d7dd4b39de4446354093b..f4977e11c2af59dff1a7110b19c07e9f5af9bebe 100644
+index 940a3a3f0b70c196447faf7c33b86483f154217a..49ea06fa8d579a2ebd6c0ae2019efce5f3f2ccc7 100644
 --- a/apps/web/src/i18n/runtime.ts
 +++ b/apps/web/src/i18n/runtime.ts
-@@ -43,6 +43,9 @@ function loadLocale(locale: string): Promise<void> {
+@@ -50,6 +50,9 @@ function loadLocale(locale: string): Promise<void> {
  
  function activateLocale(locale: string): void {
-   if (requestedLocale !== locale) return;
+   if (requestedLocale.catalogLocale !== locale) return;
 +  const quota = globalThis.__t3QuotaUi;
 +  const quotaLocale = locale.startsWith("zh") ? "zh" : "en";
 +  if (quota && quota.getLang() !== quotaLocale) quota.setLang(quotaLocale);
-   if (snapshot.locale === locale && snapshot.translations[locale] === loadedTranslations[locale]) {
-     return;
-   }
+   const { formattingLocale } = requestedLocale;
+   if (
+     snapshot.locale === locale &&
 diff --git a/assets/prod/black-macos-1024.png b/assets/prod/black-macos-1024.png
 index 6a0fe10d3daccc6501b26844b627ba1d51e0d194..0f6beb48bdd080dfd61e0058e031c8da201e7c91 100644
 GIT binary patch
@@ -37594,6 +37602,20 @@ zf3C{ma=S^r9I#dX+h)hhWold^lU{l|_U|$BQpVg=zg(VpDei89A9^__$H+yl@#PB7
 zdHIWZ{pAi>WIrv3{y8Pj^1|3Zzp~g|CHKoaUfIXPU!Rf0@EYEB^FH(P>v!||)ggK1
 v;JCs{{rVRUW2~{ym<7fxFlK@OIt%=7RCtb!i9Wk(00000NkvXXu0mjf<E7d_
 
+diff --git a/knip.jsonc b/knip.jsonc
+index 6f2a40fe94473b591ff74d89753c3f7e3ba46126..8e513702ad4ddfe99752bf238e10999e61264510 100644
+--- a/knip.jsonc
++++ b/knip.jsonc
+@@ -107,7 +107,8 @@
+     "apps/web": {
+       // Worktree setup (scripts/setup-worktree.ts) runs this directly, and evidence
+       // fixtures run under node.
+-      "entry": ["scripts/warm-dep-cache.ts", "test/fixtures/**/*.mjs"],
++      // index.html loads the three quota assets directly from public/.
++      "entry": ["scripts/warm-dep-cache.ts", "test/fixtures/**/*.mjs", "public/quota/*"],
+       // UI component modules are copied and adapted as cohesive sets. Keep their
+       // named subcomponents even before they have callers; the file audit still
+       // reports an entire component module when nothing imports it.
 diff --git a/packages/client-runtime/src/state/contextWindow.ts b/packages/client-runtime/src/state/contextWindow.ts
 index 37374b79b1b04424085590207094af05565e11d8..b91a12dffcd4893c5df311bf976e2acdd550dc69 100644
 --- a/packages/client-runtime/src/state/contextWindow.ts
@@ -37623,10 +37645,10 @@ index 37374b79b1b04424085590207094af05565e11d8..b91a12dffcd4893c5df311bf976e2acd
      };
    }
 diff --git a/packages/contracts/src/orchestrationV2.ts b/packages/contracts/src/orchestrationV2.ts
-index 573607abc7e97450425bae03401b3030516b33c1..b486f4b5fc9285d0fdf1e6850b34636d5c4ea950 100644
+index 563479d00b8591c05ffbfd8ae71bc0aeb61ad843..02f858e58d0afb80fca2ecd28788ffa64c4a000d 100644
 --- a/packages/contracts/src/orchestrationV2.ts
 +++ b/packages/contracts/src/orchestrationV2.ts
-@@ -87,7 +87,7 @@ import {
+@@ -94,7 +94,7 @@ import {
    ToolActivityIcon,
    ToolActivitySource,
  } from "./providerRuntime.ts";
@@ -37635,7 +37657,7 @@ index 573607abc7e97450425bae03401b3030516b33c1..b486f4b5fc9285d0fdf1e6850b34636d
  
  export const OrchestrationV2Actor = Schema.Literals(["user", "agent", "system"]);
  export type OrchestrationV2Actor = typeof OrchestrationV2Actor.Type;
-@@ -239,6 +239,7 @@ export const OrchestrationV2ProviderTurnTokenUsage = Schema.Struct({
+@@ -265,6 +265,7 @@ export const OrchestrationV2ProviderTurnTokenUsage = Schema.Struct({
    promptCacheTtlMs: Schema.optional(PositiveInt),
    autoCompactThreshold: Schema.optional(PositiveInt),
    promptCacheExpiresAt: Schema.optional(Schema.String),
@@ -37683,7 +37705,7 @@ index 4769bfd7955c7e6fad74f9927916a48347ce97bc..e90e1a53b53b91b93bef15640eb96ee9
      Schema.Struct({
        amount: Schema.Number.check(Schema.isFinite()),
 diff --git a/packages/contracts/src/providerUsageLimits.ts b/packages/contracts/src/providerUsageLimits.ts
-index 446d4f1f318496b5ec0747b1eac33875d557122e..1ccc486075e0a0bf077d2c2faf7250b50f015240 100644
+index 342aa2660c9c475d7584d78f7637dd5ebf53ecaf..eb7b301da2f03c372b1a67bcb4e2a22ca6b6667a 100644
 --- a/packages/contracts/src/providerUsageLimits.ts
 +++ b/packages/contracts/src/providerUsageLimits.ts
 @@ -75,6 +75,7 @@ export type ProviderUsageLimitsUpdate = typeof ProviderUsageLimitsUpdate.Type;
@@ -37694,25 +37716,25 @@ index 446d4f1f318496b5ec0747b1eac33875d557122e..1ccc486075e0a0bf077d2c2faf7250b5
    email: Schema.optional(TrimmedNonEmptyString),
    plan: Schema.optional(TrimmedNonEmptyString),
    workspaceId: Schema.optional(TrimmedNonEmptyString),
-@@ -82,9 +83,12 @@ export const UsageLimitSourceAccount = Schema.Struct({
+@@ -104,9 +105,12 @@ export const HttpQuotaResponse = Schema.Struct({
+   accounts: Schema.Array(HttpQuotaAccount),
  });
- export type UsageLimitSourceAccount = typeof UsageLimitSourceAccount.Type;
  
-+export const UsageLimitSourceKind = Schema.Literals(["cliproxy", "magpie"]);
++export const UsageLimitSourceKind = Schema.Literals(["cliproxy", "http", "magpie"]);
 +export type UsageLimitSourceKind = typeof UsageLimitSourceKind.Type;
 +
  export const UsageLimitSourceSnapshot = Schema.Struct({
    id: UsageLimitSourceId,
--  kind: Schema.Literal("cliproxy"),
+-  kind: Schema.Literals(["cliproxy", "http"]),
 +  kind: UsageLimitSourceKind,
    label: TrimmedNonEmptyString,
    /** Origin of the hub, which also serves the agents sent through it. */
    origin: Schema.optional(TrimmedNonEmptyString),
 diff --git a/packages/contracts/src/settings.ts b/packages/contracts/src/settings.ts
-index 378b8af0e466f81d71e1c4efc130b41641edebf0..ba9c21771d3feaf0a2b6afa6cd7f23b361bfc69c 100644
+index 4922cceeda19f619d6ebd82c6d20e04d4dba428c..8d6501bce799c33e387f4f0c05f4bedbaa3d138b 100644
 --- a/packages/contracts/src/settings.ts
 +++ b/packages/contracts/src/settings.ts
-@@ -506,6 +506,7 @@ export const ClientSettingsSchema = Schema.Struct({
+@@ -520,6 +520,7 @@ export const ClientSettingsSchema = Schema.Struct({
    persistComposerContextStrip: Schema.Boolean.pipe(
      Schema.withDecodingDefault(Effect.succeed(false)),
    ),
@@ -37720,16 +37742,16 @@ index 378b8af0e466f81d71e1c4efc130b41641edebf0..ba9c21771d3feaf0a2b6afa6cd7f23b3
  
    favorites: ModelFavorites.pipe(Schema.withDecodingDefault(Effect.succeed([]))),
    providerModelPreferences: ProviderModelPreferences.pipe(
-@@ -932,7 +933,7 @@ export const AntigravitySettings = makeProviderSettingsSchema(
+@@ -949,7 +950,7 @@ export const AntigravitySettings = makeProviderSettingsSchema(
  export type AntigravitySettings = typeof AntigravitySettings.Type;
  
  export const UsageLimitSourceConfig = Schema.Struct({
--  kind: Schema.Literal("cliproxy"),
-+  kind: Schema.Literals(["cliproxy", "magpie"]),
+-  kind: Schema.Literals(["cliproxy", "http"]),
++  kind: Schema.Literals(["cliproxy", "http", "magpie"]),
    label: Schema.optional(TrimmedNonEmptyString),
    url: TrimmedNonEmptyString,
    managementKey: SettingsSecretValue.pipe(
-@@ -2092,6 +2093,7 @@ export const ClientSettingsPatch = Schema.Struct({
+@@ -2147,6 +2148,7 @@ export const ClientSettingsPatch = Schema.Struct({
    fontFamilyTerminal: Schema.optionalKey(FontFamilyPreference),
    fontSmoothing: Schema.optionalKey(Schema.Boolean),
    persistComposerContextStrip: Schema.optionalKey(Schema.Boolean),
@@ -37738,13 +37760,13 @@ index 378b8af0e466f81d71e1c4efc130b41641edebf0..ba9c21771d3feaf0a2b6afa6cd7f23b3
    providerModelPreferences: Schema.optionalKey(ProviderModelPreferences),
    pullRequestMergeMethodOverrides: Schema.optionalKey(
 diff --git a/packages/provider-acp/src/server/adapter.ts b/packages/provider-acp/src/server/adapter.ts
-index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65f435e1fb 100644
+index e13fa3d73661bf5295c186a4a169b140b2d696da..aa62169cdcb7cba9b664253bb1b38873e0929969 100644
 --- a/packages/provider-acp/src/server/adapter.ts
 +++ b/packages/provider-acp/src/server/adapter.ts
-@@ -631,6 +631,22 @@ export interface AcpAdapterV2Flavor {
-    * tool ends. With `deferFinalizeForBackgroundWork`, the turn stays open until then.
-    */
-   readonly toolOutlivesPrompt?: (toolCall: AcpToolCallState) => boolean;
+@@ -701,6 +701,22 @@ export interface AcpAdapterV2Flavor {
+     readonly timeout: Duration.Input;
+     readonly isCommand: (toolCall: AcpToolCallState) => boolean;
+   };
 +  /**
 +   * Detach still-running background commands when a turn completes, rather than eagerly
 +   * tracking every command mid-turn. Used by agents like Antigravity whose `run_command`
@@ -37764,7 +37786,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
    readonly isProviderWakeNotification?: (
      notification: EffectAcpSchema.SessionNotification,
    ) => boolean;
-@@ -1680,6 +1696,8 @@ interface ActiveAcpTurn {
+@@ -1805,6 +1821,8 @@ interface ActiveAcpTurn {
    backgroundFinalizeGeneration: number;
    /** `replyEndsWithUsageUpdate`: output arrived and its closing `usage_update` has not. */
    replyOpen: boolean;
@@ -37773,7 +37795,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
    /** The agent's own id for this turn's prompt, from `forkFromTurn.nativeTurnId`. */
    nativePromptId: string | undefined;
    /** Clock millis of the prompt's last progress, for `promptInactivityTimeout`. */
-@@ -2197,6 +2215,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -2328,6 +2346,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
          let followsAgentWorkState = false;
          let postSettleContinuationEnabled = false;
          let defersFinalizeForBackgroundWork = false;
@@ -37781,7 +37803,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
          let agentWork: Extract<
            EffectAcpSchema.SessionUpdate,
            { sessionUpdate: "state_update" }
-@@ -4265,6 +4284,26 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -4545,6 +4564,26 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
            }
          });
  
@@ -37808,7 +37830,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
          const hasSurvivingBackgroundWork = (context: ActiveAcpTurn): boolean =>
            [...context.toolCallIdsByBackgroundTaskId.values()].some((toolCallId) => {
              const tool = context.tools.get(toolCallId);
-@@ -4280,7 +4319,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -4560,7 +4599,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
            Effect.fnUntraced(function* (context: ActiveAcpTurn) {
              if (!defersFinalizeForBackgroundWork) return;
              if (!context.promptSettled || context.finalized) return;
@@ -37818,7 +37840,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
              yield* scheduleDeferredFinalize(context);
            });
  
-@@ -4355,7 +4395,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -4635,7 +4675,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
            const backgroundTaskId = flavor.extractBackgroundTaskId?.(normalized);
            const backgroundCommandTaskId =
              flavor.isBackgroundCommandTool?.(normalized) === true
@@ -37827,7 +37849,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                : previous?.backgroundCommandTaskId;
            if (
              backgroundCommandTaskId !== undefined &&
-@@ -4401,6 +4441,13 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -4681,6 +4721,13 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
              (toolCall.status === "failed" && context.stoppedToolCallIds.has(toolCall.toolCallId)
                ? "interrupted"
                : undefined);
@@ -37841,7 +37863,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
            if (
              followsAgentWorkState &&
              projectedStatus === undefined &&
-@@ -5245,7 +5292,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -5625,7 +5672,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
            if (
              postSettleContinuationEnabled &&
              (yield* Ref.get(activeSessionId)) === sessionId &&
@@ -37851,7 +37873,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
              (yield* Ref.get(wakeBuffer)).some((notification) =>
                acpPostSettleContinuationOfferEvidence(notification, flavor),
              )
-@@ -5299,9 +5347,34 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -5679,9 +5727,34 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
              (turn) => turn.tools.get(update.toolCallId)?.backgroundCommandTaskId !== undefined,
            );
            if (owner === undefined) return false;
@@ -37886,7 +37908,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
            return true;
          });
  
-@@ -5366,7 +5439,10 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -5746,7 +5819,10 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                }
              }
            }
@@ -37898,7 +37920,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
            const handledInTurnCount = (yield* Ref.get(handledBackgroundTaskIdsInActiveTurn)).size;
            // Chunks carry no task id: while an unpolled completion awaits its report, keep them.
            const isInTurnHandledAgentChatter =
-@@ -5622,6 +5698,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -6077,6 +6153,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                }
              } else if (context.nativeThreadId === notification.sessionId) {
                if (update.sessionUpdate === "usage_update") {
@@ -37906,7 +37928,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                  context.replyOpen = false;
                  if (context.promptSettled) yield* idleReportedSubagents(context);
                  yield* rearmDeferredFinalize(context);
-@@ -6043,6 +6120,9 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -6409,6 +6486,9 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
              case "agent_message_chunk": {
                const text = acpContentBlockDisplayText(update.content);
                if (text !== undefined) {
@@ -37916,7 +37938,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                  const startsNewAssistantSegment = context.assistant.current === null;
                  if (context.pendingInjectedReport.size > 0) {
                    const reportedTaskIds = [...context.pendingInjectedReport];
-@@ -6062,6 +6142,13 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -6428,6 +6508,13 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
              case "agent_thought_chunk": {
                const text = acpContentBlockDisplayText(update.content);
                if (text !== undefined) {
@@ -37930,7 +37952,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                  yield* appendText(context, "reasoning", text, update.messageId);
                }
                break;
-@@ -6076,6 +6163,16 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -6442,6 +6529,16 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                    return display === undefined ? [] : [display];
                  })
                  .join("\n");
@@ -37947,7 +37969,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                yield* replaceText(
                  context,
                  update.sessionUpdate === "user_message"
-@@ -6536,7 +6633,15 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -6902,7 +6999,15 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                          const updated = new Map(current);
                          updated.delete(String(requestId));
                          return updated;
@@ -37964,7 +37986,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                      ).pipe(Effect.asVoid),
                    ),
                  );
-@@ -7281,7 +7386,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -7644,7 +7749,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                const admitted = yield* runRuntimeCallbackAtGeneration(
                  handlerGeneration,
                  Effect.gen(function* () {
@@ -37973,7 +37995,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                      ? yield* Ref.get(activeTurn)
                      : yield* activeContext;
                    // Kiro sends the tool's kind on its `tool_call` and leaves it
-@@ -7363,7 +7468,15 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -7726,7 +7831,15 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                        const updated = new Map(current);
                        updated.delete(String(requestId));
                        return updated;
@@ -37990,7 +38012,15 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                    ).pipe(Effect.asVoid),
                  ),
                );
-@@ -8502,6 +8615,24 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -8881,6 +8994,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+           failure?: OrchestrationV2ProviderFailure,
+           options?: {
+             readonly childTurnsContinue?: boolean;
++            readonly expiredCommand?: (tool: AcpToolCallState) => boolean;
+             readonly threadDisposition?: "reusable" | "broken";
+           },
+         ): Effect.fn.Return<void> {
+@@ -8910,6 +9024,25 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
              }
            }
            if (settledStatus === "completed") {
@@ -37999,6 +38029,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
 +                const status = toolStatus(tool.status);
 +                if (status !== "pending" && status !== "running") continue;
 +                if (tool.backgroundCommandTaskId !== undefined) continue;
++                if (options?.expiredCommand?.(tool)) continue;
 +                if (flavor.isBackgroundCommandTool?.(tool) !== true) continue;
 +                const taskId = flavor.extractBackgroundTaskId?.(tool) ?? toolCallId;
 +                const persistent = flavor.isPersistentBackgroundTool?.(tool) === true;
@@ -38015,7 +38046,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
              yield* terminalizeOpenForegroundTools(context);
            } else if (settledStatus === "interrupted") {
              yield* terminalizeOpenRunOwnedItems(context, {
-@@ -8656,7 +8787,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -9061,7 +9194,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
              postSettleContinuationEnabled &&
              settledStatus === "completed" &&
              !directStopQuarantine &&
@@ -38025,7 +38056,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
              (yield* Ref.get(wakeBuffer)).some((notification) =>
                acpPostSettleContinuationOfferEvidence(notification, flavor),
              )
-@@ -8675,12 +8807,18 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -9080,11 +9214,19 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
          scheduleDeferredFinalize = Effect.fn("scheduleDeferredFinalize")(function* (context) {
            if (!defersFinalizeForBackgroundWork) return;
            if (!context.promptSettled || context.finalized || context.interrupted) return;
@@ -38042,23 +38073,32 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
 +                : ACP_DEFERRED_FINALIZE_DEBOUNCE;
            context.backgroundFinalizeGeneration += 1;
            const generation = context.backgroundFinalizeGeneration;
--          const debounce = context.replyOpen
--            ? ACP_OPEN_REPLY_QUIET_LIMIT
--            : ACP_DEFERRED_FINALIZE_DEBOUNCE;
+           const replyOpen = context.replyOpen;
+-          const debounce = replyOpen ? ACP_OPEN_REPLY_QUIET_LIMIT : ACP_DEFERRED_FINALIZE_DEBOUNCE;
            yield* Effect.gen(function* () {
              yield* Effect.sleep(debounce);
-             if (
-@@ -8690,7 +8828,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
-             ) {
+             const stillCurrent = () =>
+@@ -9103,6 +9245,8 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+               yield* scheduleDeferredFinalize(context);
                return;
              }
--            if (hasDeferredBackgroundWork(context)) return;
 +            if (hasDeferredBackgroundWork(context) || (yield* hasOpenContinuationWork(context)))
 +              return;
              const status = context.promptSettledStatus ?? "completed";
              yield* finalizeTurn(context, status);
            }).pipe(Effect.forkIn(sessionScope), Effect.asVoid);
-@@ -9319,6 +9458,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+@@ -9132,7 +9276,9 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
+                   context.tools.values().some(isRunningCommand) &&
+                   !hasDeferredBackgroundWork(context, isRunningCommand)
+                 ) {
+-                  yield* finalizeTurn(context, context.promptSettledStatus ?? "completed");
++                  yield* finalizeTurn(context, context.promptSettledStatus ?? "completed", undefined, {
++                    expiredCommand: isRunningCommand,
++                  });
+                   return;
+                 }
+                 // Something else still holds the turn; count silence again once it clears.
+@@ -9948,6 +10094,7 @@ export const makeAcpAdapterV2 = Effect.fn("makeAcpAdapterV2")(function* (
                promptUsage: undefined,
                backgroundFinalizeGeneration: 0,
                replyOpen: false,
@@ -38067,7 +38107,7 @@ index a00ea8625e697f1c3e082759bf1171a7526212e0..65081142f65f5e9c37756c8a9bf25d65
                lastProgressAt: 0,
                inactivityWatchdog: undefined,
 diff --git a/packages/shared/src/usageFormat.ts b/packages/shared/src/usageFormat.ts
-index 45f46ce8f9a0cf8e9162e41b5a0bee13ee0db8a8..7cddf84ce47b2b068bc763c8ed11103f3f70b884 100644
+index 9e832b2da47da922087b17c5982ce83be0dd85eb..a72fb4715654a2ad3bf27c72bdd5b8f53d96cf97 100644
 --- a/packages/shared/src/usageFormat.ts
 +++ b/packages/shared/src/usageFormat.ts
 @@ -30,7 +30,7 @@ function numberFormatter(locale: string, currency: boolean): Intl.NumberFormat {
@@ -38092,11 +38132,11 @@ index 45f46ce8f9a0cf8e9162e41b5a0bee13ee0db8a8..7cddf84ce47b2b068bc763c8ed11103f
  
  export function formatCount(value: number, locale?: string): string {
 diff --git a/packages/shared/src/usageLimits.ts b/packages/shared/src/usageLimits.ts
-index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee47375be011e9 100644
+index 77710a8d5852d6284404d9a7164292e44d5b0ca6..678340c3083b627b080978d2c7e3bca1ba9b1491 100644
 --- a/packages/shared/src/usageLimits.ts
 +++ b/packages/shared/src/usageLimits.ts
-@@ -407,7 +407,7 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
-         merge(resolved ?? key, {
+@@ -446,7 +446,7 @@ export function collectLimitAccounts(presentations: LimitPresentations): readonl
+         merge(hubRowKey(resolveKey, environmentId, source, account), {
            key,
            driver: account.driver,
 -          displayName: account.email ? null : hubAccountName(account),
@@ -38104,7 +38144,7 @@ index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee4737
            email: account.email,
            plan: account.plan,
            accentColor: undefined,
-@@ -456,6 +456,8 @@ export interface LimitPoolWindow {
+@@ -528,6 +528,8 @@ export interface LimitPoolWindow {
  }
  
  export interface LimitPool {
@@ -38113,7 +38153,7 @@ index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee4737
    readonly driver: ServerProvider["driver"];
    readonly accounts: readonly LimitAccount[];
    readonly windows: readonly LimitPoolWindow[];
-@@ -511,6 +513,7 @@ const WINDOW_KIND_ORDER: Record<ServerProviderUsageWindow["kind"], number> = {
+@@ -583,6 +585,7 @@ const WINDOW_KIND_ORDER: Record<ServerProviderUsageWindow["kind"], number> = {
  export function collectLimitPools(
    accounts: readonly LimitAccount[],
    now: number,
@@ -38121,7 +38161,7 @@ index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee4737
  ): readonly LimitPool[] {
    const byDriver = new Map<ServerProvider["driver"], LimitAccount[]>();
    for (const account of accounts) {
-@@ -518,7 +521,7 @@ export function collectLimitPools(
+@@ -590,7 +593,7 @@ export function collectLimitPools(
      if (list) list.push(account);
      else byDriver.set(account.driver, [account]);
    }
@@ -38130,7 +38170,7 @@ index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee4737
      const orderWindow = members
        .flatMap((account) => account.limits.windows)
        .sort((left, right) => WINDOW_KIND_ORDER[left.kind] - WINDOW_KIND_ORDER[right.kind])[0];
-@@ -537,7 +540,11 @@ export function collectLimitPools(
+@@ -609,7 +612,11 @@ export function collectLimitPools(
          accountSortName(left).localeCompare(accountSortName(right)) ||
          left.key.localeCompare(right.key),
      );
@@ -38143,7 +38183,7 @@ index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee4737
    });
  }
  
-@@ -943,8 +950,8 @@ export function collectProviderUsageLimits(
+@@ -1106,8 +1113,8 @@ export function collectProviderUsageLimits(
        accounts.push({
          id: `${source.id}:${account.id}`,
          driver: account.driver,
@@ -38155,10 +38195,10 @@ index 693d82b956971d751bb640eda5c821bf53e5ea67..513fe9e466219361ee008b0d08ee4737
            ? {
                resetCreditInput: {
 diff --git a/scripts/build-desktop-artifact.ts b/scripts/build-desktop-artifact.ts
-index 9d34e2412b327f03f20f88385ee835209ffa3b6b..c417bdc981fcfe1b0fb149cee967fd395d5f725e 100644
+index 1d334ad98e5fcfa62bd13cb5ec73d723b1e0ea93..14a3cdf5e8f86682d7a280ac4328c0123cf21cb6 100644
 --- a/scripts/build-desktop-artifact.ts
 +++ b/scripts/build-desktop-artifact.ts
-@@ -2788,7 +2788,11 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
+@@ -2820,7 +2820,11 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
    arch?: typeof BuildArch.Type,
  ) {
    const buildConfig: Record<string, unknown> = {

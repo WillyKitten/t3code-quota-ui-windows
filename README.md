@@ -1,14 +1,14 @@
 # T3 Code (Beta) Windows 配额增强版
 
-在现有的 **Windows x64 T3 Code (Beta) 0.1.11** 中查看模型配额、重置时间、上下文和缓存用量。标准浅色外观下，右侧会话看板使用更大的字体、行距和分区留白，宽窗口下自动加宽。会话继续使用 Beta 原有的数据目录和开始菜单入口。
+在现有的 **Windows x64 T3 Code (Beta) 0.1.12** 中查看模型配额、重置时间、上下文和缓存用量。标准浅色外观下，右侧会话看板使用更大的字体、行距和分区留白，宽窗口下自动加宽。会话继续使用 Beta 原有的数据目录和开始菜单入口。
 
-**[下载 Windows x64 安装包 v0.1.11-win.2](https://raw.githubusercontent.com/WillyKitten/t3code-quota-ui-windows/main/T3Code-Beta-Quota-0.1.11-win.2-Windows-x64.zip)** · [SHA-256](SHA256SUMS.txt)
+**[下载 Windows x64 安装包 v0.1.12-win.1](https://raw.githubusercontent.com/WillyKitten/t3code-quota-ui-windows/main/T3Code-Beta-Quota-0.1.12-win.1-Windows-x64.zip)** · [SHA-256](SHA256SUMS.txt)
 
-本次修复了推理滑块把 `ultra` 显示成 `Max` 的问题。模型同时提供这两档时，现在会分别显示 `Max` 和 `ultra`。已安装 `v0.1.11-win.1` 的用户可直接运行新版安装包升级。
+本版基于官方 Beta 0.1.12，保留此版新增的 HTTP 配额来源、原有配额看板，以及推理滑块中独立的 `Max` 和 `ultra` 两档。
 
 ## 安装
 
-1. 先安装官方 Windows x64 Beta 0.1.11，默认程序目录是 `%LOCALAPPDATA%\Programs\t3code`。安装器也能识别本移植先前已备份原版的 Beta 构建。[官方 0.1.11](https://github.com/pingdotgg/t3code/releases/tag/v0.1.11)
+1. 先安装官方 Windows x64 Beta 0.1.12，默认程序目录是 `%LOCALAPPDATA%\Programs\t3code`。安装器会核对该版本的程序指纹。[官方 0.1.12](https://github.com/pingdotgg/t3code/releases/tag/v0.1.12)
 2. 下载上方安装包，解压整个 ZIP。保存工作，从系统托盘退出 T3 Code，然后双击 `Install-Beta.cmd`。安装器会检查版本指纹，从本机原版重建程序文件并逐个核对 SHA-256，然后备份原版并切换。
 3. 从开始菜单打开 **T3 Code (Beta)**。在会话右上角打开详情看板。有配额数据时，点输入框右下方的配额，再点「完整配额面板」。上下文、缓存、首字延迟和生成速度取决于该会话提供方返回的数据。多账号条形图需要相应账号的配额数据。
 
@@ -18,17 +18,17 @@
 
 ## 升级与还原
 
-已装本项目早期 **Beta 原位改版** 的用户可直接运行本次安装包。如果使用独立程序 **T3 Code Quota**，请先确认已安装匹配的官方 Beta。两个程序有各自的数据目录。
+仍在 0.1.11 的用户请先更新到官方 Beta 0.1.12，再运行本次安装包。[旧版 0.1.11-win.2 的安装与还原说明](https://github.com/WillyKitten/t3code-quota-ui-windows/tree/29493f1d0e3617262c482d0580f9071efe06addc)。如果使用独立程序 **T3 Code Quota**，请先确认已安装匹配的官方 Beta。两个程序有各自的数据目录。
 
-还原时先从托盘退出 Beta，再双击同一安装包中的 `Restore-Beta.cmd`。原版程序备份位于 `%LOCALAPPDATA%\T3CodeQuotaBackup\beta-0.1.11\original`。此社区构建不带 T3 官方发布签名。官方升级后，应使用与新版指纹匹配的安装包。
+还原时先从托盘退出 Beta，再双击同一安装包中的 `Restore-Beta.cmd`。原版程序备份位于 `%LOCALAPPDATA%\T3CodeQuotaBackup\beta-0.1.12\original`。此社区构建不带 T3 官方发布签名。官方升级后，应使用与新版指纹匹配的安装包。
 
 ## 源码与上游
 
 Windows 改动以完整 Git 补丁提供。以下命令从本仓库根目录执行，可以取得与发布版对应的程序源码。构建使用上游项目的 pnpm 工作区，以及 Web、server 和 desktop 的 Windows 打包流程。二进制安装直接下载本页顶部的 Windows 安装包。
 
 ```powershell
-git clone https://github.com/nanami-0713/t3code.git t3-source
-git -C t3-source checkout --detach 59651c1761f6c63e9b6056839067066968e6a406
+git clone --branch v0.1.12 --depth 1 https://github.com/pingdotgg/t3code.git t3-source
+git -C t3-source checkout --detach ca81b7b97a1c4b91e5ac25768d0f6629f37732fd
 git -C t3-source apply --binary ../t3-beta.patch
 ```
 

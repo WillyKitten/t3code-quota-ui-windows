@@ -1,1 +1,2 @@
+1ef3ba9376f642b88879a485e30ddba974943da44f9a48b79ebe07ea0563b2ca  T3Code-Beta-Quota-0.1.12-win.1-Windows-x64.zip
 adc2347f1d89f3614b948b36ac836caa97dbdc25c00ec1833c33d7be82c2a252  T3Code-Beta-Quota-0.1.11-win.2-Windows-x64.zip

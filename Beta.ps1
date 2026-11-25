@@ -4,15 +4,12 @@ $ErrorActionPreference = 'Stop'
 $exe = 'T3 Code (Beta).exe'
 $local = [Environment]::GetFolderPath('LocalApplicationData')
 $live = Join-Path $local 'Programs\t3code'
-$store = Join-Path $local 'T3CodeQuotaBackup\beta-0.1.11'
+$store = Join-Path $local 'T3CodeQuotaBackup\beta-0.1.12'
 $backup = Join-Path $store 'original'
 $serverPath = 'resources\server.asar'
-$priorServerHashes = @(
-    'C6C39973C614ACD8F5A560B4768AB309F2FD22DBB19FC8C2BDAEE90ED970B427',
-    '106CF8F1FF6D1317BF7C0A0E121F8D92476E309846BFF7538C49250F441C3188'
-)
+$priorServerHashes = @()
 $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'payload.json') -Raw | ConvertFrom-Json
-$releaseServerHash = '534960A24F4EF6745E832F520EE8B24238CB048A9765F09C2EE10E576773EADE'
+$releaseServerHash = 'C8E6D50D02F501D0627623F3677F9A259F10BAA6F3581D0C8535C4C0D925BC47'
 $baselinePath = Join-Path $store 'original-files.json'
 $activePath = Join-Path $store 'community-files.json'
 
@@ -33,9 +30,9 @@ function Test-Inventory([string]$dir, $list) {
 }
 function Assert-Official([string]$dir) {
     Test-Inventory $dir @(
-        @{path=$exe; sha256='1A7670B4D105364364F43B1E1FCCE3D344950D599326914E655DF0A1DE5DF8B3'},
-        @{path='resources\app.asar'; sha256='DD6DA6A5169FBEFB88BBFF9EE9260E98D41BED7A1C46132AC725A58E0B874FA3'},
-        @{path=$serverPath; sha256='19FDBDF1AD58176B1E966886D191CA1FAECF2A6F874FF9149BDF900325D8E54C'}
+        @{path=$exe; sha256='F66BFD71F233E299329A8827A33DFB131A6E82F1B35C5D5ECE98D0ED5275E796'},
+        @{path='resources\app.asar'; sha256='FBF20EAA6E050E15F36A092BFE1B55994275256F03647618E3C148E052B3C498'},
+        @{path=$serverPath; sha256='0714162C59487F54FFAC6009DD283D5D5F12183D90486795CA13E07C23F1CA71'}
     )
 }
 function Expand-File($entry, [string]$baseDir, [string]$outputDir, [IO.Stream]$delta, [byte[]]$buffer) {
@@ -89,7 +86,14 @@ function Move-Application([string]$from, [string]$to) {
     Assert-Location $from
     Assert-Location $to
     if (Test-Path -LiteralPath $to) { throw "Destination already exists: $to" }
-    [IO.Directory]::Move($from,$to)
+    for ($attempt=0; ; $attempt++) {
+        try { [IO.Directory]::Move($from,$to); return }
+        catch {
+            $code=$_.Exception.GetBaseException().HResult -band 0xffff
+            if ($code -notin @(5,32,33) -or $attempt -ge 8 -or !(Test-Path -LiteralPath $from) -or (Test-Path -LiteralPath $to)) { throw }
+            Start-Sleep -Milliseconds 500
+        }
+    }
 }
 function Assert-Closed {
     $open = Get-Process -Name 'T3 Code (Beta)' -ErrorAction SilentlyContinue | Where-Object {
@@ -123,12 +127,12 @@ if ($Action -eq 'Check') {
     if (Test-Path -LiteralPath $backup) {
         Test-Inventory $live (Get-Content -Raw -LiteralPath $activePath | ConvertFrom-Json)
         $hash=Get-Hash (Join-Path $live $serverPath)
-        if ($hash -eq $releaseServerHash) { Test-Inventory $live $manifest; Write-Host 'Installed: v0.1.11-win.2.' }
+        if ($hash -eq $releaseServerHash) { Test-Inventory $live $manifest; Write-Host 'Installed: v0.1.12-win.1.' }
         elseif ($hash -in $priorServerHashes) { Write-Host 'Compatible: earlier community Beta; upgrade available.' }
         else { throw 'Unrecognized community Beta.' }
     } else {
         Assert-Official $live
-        Write-Host 'Compatible: official Windows x64 T3 Code (Beta) 0.1.11.'
+        Write-Host 'Compatible: official Windows x64 T3 Code (Beta) 0.1.12.'
     }
     return
 }
