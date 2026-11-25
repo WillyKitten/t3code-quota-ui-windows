@@ -9892,6 +9892,47 @@ index 0000000000000000000000000000000000000000..32959629cd3bc7283d3cb8a01f2086f9
 +    </>
 +  );
 +}
+diff --git a/apps/web/src/components/quota/stardust.browser.test.tsx b/apps/web/src/components/quota/stardust.browser.test.tsx
+new file mode 100644
+index 0000000000000000000000000000000000000000..01bfff236c95ca6c3a0aac9c880ff7d603b88787
+--- /dev/null
++++ b/apps/web/src/components/quota/stardust.browser.test.tsx
+@@ -0,0 +1,35 @@
++import { useState } from "react";
++import { expect, it, vi } from "vite-plus/test";
++import { userEvent } from "vite-plus/test/browser";
++
++import { render } from "../../../test/render";
++import { EffortSlider } from "./stardust.mjs";
++
++const options = [
++  { id: "max", label: "Max" },
++  { id: "ultra", label: "Ultra" },
++];
++
++function Slider() {
++  const [selectedId, setSelectedId] = useState("max");
++  return <EffortSlider options={options} selectedId={selectedId} disabled={false} onPick={setSelectedId} />;
++}
++
++it.each([true, false])("keeps max and ultra distinct when Chinese is %s", async (isZh) => {
++  vi.stubGlobal("__t3QuotaUi", { isZh: () => isZh });
++  try {
++    await using screen = await render(<Slider />, { router: false });
++    const max = screen.getByRole("radio", { name: "Max", exact: true });
++    const ultra = screen.getByRole("radio", { name: "ultra", exact: true });
++    const slider = screen.getByRole("slider");
++    await expect.element(max).toHaveAttribute("aria-checked", "true");
++    await userEvent.click(ultra);
++    await expect.element(ultra).toHaveAttribute("aria-checked", "true");
++    await expect.element(slider).toHaveAttribute("aria-valuetext", "ultra");
++    await expect.element(screen.getByText(isZh ? "推理 · ultra" : "Effort · ultra", { exact: true })).toBeVisible();
++    await userEvent.click(max);
++    await expect.element(slider).toHaveAttribute("aria-valuetext", "Max");
++  } finally {
++    vi.unstubAllGlobals();
++  }
++});
 diff --git a/apps/web/src/components/quota/stardust.d.mts b/apps/web/src/components/quota/stardust.d.mts
 new file mode 100644
 index 0000000000000000000000000000000000000000..7d3dd02cc2492576ea59098e2e4daab5f35c5734
@@ -9927,10 +9968,10 @@ index 0000000000000000000000000000000000000000..7d3dd02cc2492576ea59098e2e4daab5
 +}): ReactElement | null;
 diff --git a/apps/web/src/components/quota/stardust.mjs b/apps/web/src/components/quota/stardust.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..69722e281e4c032b3da1a1764454ac238e57be7c
+index 0000000000000000000000000000000000000000..1e6059c0dc00cadeed66bdf533ec8b9153541965
 --- /dev/null
 +++ b/apps/web/src/components/quota/stardust.mjs
-@@ -0,0 +1,801 @@
+@@ -0,0 +1,802 @@
 +// SPDX-License-Identifier: MIT
 +// Ported from Leobai03/t3code-quota-ui v1.4.6 and T3 Stardust.
 +import * as React from "react";
@@ -10335,6 +10376,7 @@ index 0000000000000000000000000000000000000000..69722e281e4c032b3da1a1764454ac23
 +  const zh = globalThis.__t3QuotaUi ? globalThis.__t3QuotaUi.isZh() : !0;
 +  const shortLbl = (o) => {
 +    const id = String(o.id || o.label || "").toLowerCase();
++    if (id === "ultra") return "ultra";
 +    if (!zh) return o.label;
 +    if (id === "none" || id === "off") return "关";
 +    if (id === "minimal") return "极低";
@@ -10342,7 +10384,7 @@ index 0000000000000000000000000000000000000000..69722e281e4c032b3da1a1764454ac23
 +    if (id === "medium") return "中";
 +    if (id === "high") return "高";
 +    if (id === "xhigh") return "超高";
-+    if (id === "max" || id === "ultra") return "Max";
++    if (id === "max") return "Max";
 +    return o.label;
 +  };
 +  const activeOpt = options[selectedIndex] || options[0];
@@ -10421,7 +10463,7 @@ index 0000000000000000000000000000000000000000..69722e281e4c032b3da1a1764454ac23
 +          role: "slider",
 +          tabIndex: disabled ? -1 : 0,
 +          "aria-disabled": disabled,
-+          "aria-valuetext": options[selectedIndex]?.label,
++          "aria-valuetext": shortLbl(activeOpt),
 +          onKeyDown: (event) => {
 +            if (disabled || event.altKey || event.ctrlKey || event.metaKey) return;
 +            const next = {

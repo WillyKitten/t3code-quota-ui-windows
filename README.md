@@ -2,7 +2,9 @@
 
 在现有的 **Windows x64 T3 Code (Beta) 0.1.11** 中查看模型配额、重置时间、上下文和缓存用量。标准浅色外观下，右侧会话看板使用更大的字体、行距和分区留白，宽窗口下自动加宽。会话继续使用 Beta 原有的数据目录和开始菜单入口。
 
-**[下载 Windows 安装包](https://raw.githubusercontent.com/WillyKitten/t3code-quota-ui-windows/v0.1.11-win.1/T3Code-Beta-Quota-0.1.11-Windows-x64.zip)** · [版本说明](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/tag/v0.1.11-win.1) · [SHA-256](SHA256SUMS.txt)
+**[下载 Windows x64 安装包 v0.1.11-win.2](https://raw.githubusercontent.com/WillyKitten/t3code-quota-ui-windows/main/T3Code-Beta-Quota-0.1.11-win.2-Windows-x64.zip)** · [SHA-256](SHA256SUMS.txt)
+
+本次修复了推理滑块把 `ultra` 显示成 `Max` 的问题。模型同时提供这两档时，现在会分别显示 `Max` 和 `ultra`。已安装 `v0.1.11-win.1` 的用户可直接运行新版安装包升级。
 
 ## 安装
 
@@ -22,7 +24,7 @@
 
 ## 源码与上游
 
-Windows 改动以完整 Git 补丁提供。以下命令从本仓库根目录执行，可以取得与发布版对应的程序源码。构建使用上游项目的 pnpm 工作区，以及 Web、server 和 desktop 的 Windows 打包流程。二进制安装直接下载版本说明页列出的 Windows 安装包。
+Windows 改动以完整 Git 补丁提供。以下命令从本仓库根目录执行，可以取得与发布版对应的程序源码。构建使用上游项目的 pnpm 工作区，以及 Web、server 和 desktop 的 Windows 打包流程。二进制安装直接下载本页顶部的 Windows 安装包。
 
 ```powershell
 git clone https://github.com/nanami-0713/t3code.git t3-source

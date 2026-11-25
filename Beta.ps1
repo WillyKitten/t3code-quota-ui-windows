@@ -7,9 +7,12 @@ $live = Join-Path $local 'Programs\t3code'
 $store = Join-Path $local 'T3CodeQuotaBackup\beta-0.1.11'
 $backup = Join-Path $store 'original'
 $serverPath = 'resources\server.asar'
-$priorServerHash = 'C6C39973C614ACD8F5A560B4768AB309F2FD22DBB19FC8C2BDAEE90ED970B427'
-$releaseServerHash = '106CF8F1FF6D1317BF7C0A0E121F8D92476E309846BFF7538C49250F441C3188'
+$priorServerHashes = @(
+    'C6C39973C614ACD8F5A560B4768AB309F2FD22DBB19FC8C2BDAEE90ED970B427',
+    '106CF8F1FF6D1317BF7C0A0E121F8D92476E309846BFF7538C49250F441C3188'
+)
 $manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'payload.json') -Raw | ConvertFrom-Json
+$releaseServerHash = '534960A24F4EF6745E832F520EE8B24238CB048A9765F09C2EE10E576773EADE'
 $baselinePath = Join-Path $store 'original-files.json'
 $activePath = Join-Path $store 'community-files.json'
 
@@ -120,8 +123,8 @@ if ($Action -eq 'Check') {
     if (Test-Path -LiteralPath $backup) {
         Test-Inventory $live (Get-Content -Raw -LiteralPath $activePath | ConvertFrom-Json)
         $hash=Get-Hash (Join-Path $live $serverPath)
-        if ($hash -eq $releaseServerHash) { Test-Inventory $live $manifest; Write-Host 'Installed: readable-details release.' }
-        elseif ($hash -eq $priorServerHash) { Write-Host 'Compatible: earlier community Beta; upgrade available.' }
+        if ($hash -eq $releaseServerHash) { Test-Inventory $live $manifest; Write-Host 'Installed: v0.1.11-win.2.' }
+        elseif ($hash -in $priorServerHashes) { Write-Host 'Compatible: earlier community Beta; upgrade available.' }
         else { throw 'Unrecognized community Beta.' }
     } else {
         Assert-Official $live
@@ -159,7 +162,7 @@ try {
             Write-Host 'This release is already installed.'
             return
         }
-        if ($hash -ne $priorServerHash) { throw 'Unrecognized community Beta.' }
+        if ($hash -notin $priorServerHashes) { throw 'Unrecognized community Beta.' }
         Assert-Official $backup
         $baseDir=$backup
     } else {
