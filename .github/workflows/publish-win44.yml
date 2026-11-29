@@ -1,0 +1,47 @@
+name: Publish Windows win.44
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-win44.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event.before == '4c2ef10af4945fca495563fac0c4161ced58b9fd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: 14ae851a881fb036d5688285861fbe99da1ab946
+      TAG: v0.1.12-win.44
+    steps:
+      - name: Verify and publish the signed-off Windows package
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SOURCE"
+          archive=T3Code-Beta-Quota-0.1.12-win.44-Windows-x64.zip
+          setup=Install-Windows-win.44.cmd
+          for file in "$archive" "$setup" SHA256SUMS.txt; do
+            curl --fail --silent --show-error --location --retry 3 "$base/$file" --output "$file"
+          done
+          printf '%s  %s\n' '157441eab5ae0f8b28d40319c3c98a5f870a7182eff6e19e2d56a17999886e5c' "$archive" | sha256sum --check
+          printf '%s  %s\n' '37c6abac53d58cfc75a1e046ec0a8206fae4ce1873ca7e2162ca1441afdfc5ed' "$setup" | sha256sum --check
+          grep -F "  $archive" SHA256SUMS.txt | sha256sum --check
+          cat > notes.md <<'NOTES'
+          适用于 Windows x64 的官方 T3 Code (Beta) 0.1.12 及其兼容社区版。
+
+          **一键安装**：下载 `Install-Windows-win.44.cmd`，双击运行。安装器会自动下载完整包、核对 SHA-256 和本机版本。应用运行时，请先保存工作并从系统托盘退出。已安装 win.44 的电脑会直接显示版本检查结果。
+
+          **离线安装**：下载完整 ZIP 并解压，双击 `Install-Beta.cmd`。同一包中的 `Restore-Beta.cmd` 可恢复已备份的官方版本。
+
+          粘贴网页地址后，输入框内显示地球图标和可点击的原网址。GitHub、Gmail 和其他网页使用同一图标，发送后仍可打开。
+          NOTES
+          gh release create "$TAG" "$archive" "$setup" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --draft --title "T3 Code Beta · Windows x64 · win.44" --notes-file notes.md
+          draft_id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId -q .databaseId)
+          gh api "repos/$GITHUB_REPOSITORY/releases/$draft_id/assets" > assets.json
+          for file in "$archive" "$setup" SHA256SUMS.txt; do
+            digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            jq -e --arg name "$file" --arg digest "$digest" 'any(.[]; .name == $name and .state == "uploaded" and .digest == $digest)' assets.json >/dev/null
+          done
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
