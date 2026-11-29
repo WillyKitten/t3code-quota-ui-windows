@@ -9844,6 +9844,62 @@ index 944ebe8b937bef27e90130c113be75a0233d3883..472c757e18a6c806efb2a74de7002876
    );
  }
  
+diff --git a/apps/web/src/components/ChatMarkdown.browser.test.tsx b/apps/web/src/components/ChatMarkdown.browser.test.tsx
+index 3a68b2cfcb3be822d6e652618e10ec21e8a1b799..c78102d2a9b6eeacffef111d26c164a92000e349 100644
+--- a/apps/web/src/components/ChatMarkdown.browser.test.tsx
++++ b/apps/web/src/components/ChatMarkdown.browser.test.tsx
+@@ -368,24 +368,22 @@ it("highlights a code block's own source when an earlier block of the same lengt
+   await vi.waitFor(() => expect(highlightedText(screen.container)).toBe(second));
+ });
+ 
+-describe("ChatMarkdown favicon privacy", () => {
+-  it("suppresses private link images while preserving public links across updates", async () => {
++describe("ChatMarkdown web links", () => {
++  it("uses the same globe for public, private and provider addresses", async () => {
+     setup();
+-    const markdown = (url: string) => <ChatMarkdown cwd="/tmp/project" text={`[Link](${url})`} />;
+-    await using screen = await render(markdown("https://example.com"));
+-    const { container, rerender } = screen;
+-    expect([...container.querySelectorAll("img")].map((image) => image.src)).toEqual([
+-      "https://www.google.com/s2/favicons?domain=example.com&sz=32",
+-    ]);
+-    for (const url of ["http://192.168.1.10:8080", "http://localhost:3000", "http://home.arpa"]) {
+-      await rerender(markdown(url));
+-      expect(container.querySelectorAll("img")).toHaveLength(0);
++    const urls = [
++      "https://github.com/o/r",
++      "https://mail.google.com/mail/u/0/#inbox",
++      "http://localhost:3000/",
++      "https://example.com/doc",
++    ];
++    await using screen = await render(<ChatMarkdown cwd="/tmp/project" text={urls.join(" ")} />);
++    for (const url of urls) {
++      const link = screen.container.querySelector(`a[href="${url}"]`);
++      expect(link?.textContent).toBe(url);
++      expect(link?.querySelector("svg.lucide-globe")).toBeTruthy();
++      expect(link?.querySelector("img")).toBeNull();
+     }
+-    await rerender(markdown("https://example.com"));
+-    expect(container.querySelectorAll("img")).toHaveLength(1);
+-    await rerender(markdown("https://github.com/pingdotgg/t3code/pull/1"));
+-    expect(container.querySelectorAll("img")).toHaveLength(0);
+-    expect(container.querySelector("a svg")).not.toBeNull();
+   });
+ });
+ 
+diff --git a/apps/web/src/components/ChatMarkdown.tsx b/apps/web/src/components/ChatMarkdown.tsx
+index f41cc0375bee250fd0ee13a9bb71ec35a533cfef..fde5a6ec7580c215a9826226263ae40bd83de80b 100644
+--- a/apps/web/src/components/ChatMarkdown.tsx
++++ b/apps/web/src/components/ChatMarkdown.tsx
+@@ -1529,7 +1529,7 @@ const CHAT_MARKDOWN_COMPONENTS = {
+           }}
+         >
+           {faviconHost && hasText && !isPullRequestAutolink ? (
+-            <MarkdownExternalLinkContent host={faviconHost} plainText={plainHastText(node)}>
++            <MarkdownExternalLinkContent plainText={plainHastText(node)}>
+               {linkChildren}
+             </MarkdownExternalLinkContent>
+           ) : (
 diff --git a/apps/web/src/components/ChatView.browser.test.tsx b/apps/web/src/components/ChatView.browser.test.tsx
 index f799339454475734d6a396de034a285dd6c51da9..f3aa9afee3fe04637dbc9f1ceb417e0dad04d5b9 100644
 --- a/apps/web/src/components/ChatView.browser.test.tsx
@@ -10710,6 +10766,73 @@ index 1e2f9824a4b471001c74af724300328241be452d..bf85f7a8438f8d229bf061bea744ea81
  }
  
  /** Projects as root search results; a grouped project matches on every member. */
+diff --git a/apps/web/src/components/ComposerPromptEditorTiptap.input.browser.test.tsx b/apps/web/src/components/ComposerPromptEditorTiptap.input.browser.test.tsx
+index 5336227f69d90cb585a2a05e9c27b971b9828b60..d76f8d561bde60f952a137b660bbef5637b5d691 100644
+--- a/apps/web/src/components/ComposerPromptEditorTiptap.input.browser.test.tsx
++++ b/apps/web/src/components/ComposerPromptEditorTiptap.input.browser.test.tsx
+@@ -551,6 +551,39 @@ it("keeps unknown dollar names editable when restoring and pasting a draft", asy
+   expect(serializeEditorDoc(editor.state.doc).value).toBe(value);
+ });
+ 
++it.each([true, false])(
++  "decorates pasted web links while keeping the original draft (rich=%s)",
++  async (rich) => {
++    await using screen = await mountEditor("", rich);
++    const urls = [
++      "https://github.com/o/r",
++      "https://mail.google.com/mail/u/0/#inbox",
++      "https://example.com/a_(b)?v=1",
++    ];
++    const pasted = urls.join("，") + "。";
++    const { editor } = screen;
++    await act(async () => {
++      const clipboardData = new DataTransfer();
++      clipboardData.setData("text/plain", pasted);
++      editor.view.dom.dispatchEvent(
++        new ClipboardEvent("paste", { clipboardData, cancelable: true }),
++      );
++    });
++    const links = Array.from(editor.view.dom.querySelectorAll("a.composer-web-link"));
++    expect(links.map((link) => link.getAttribute("href"))).toEqual(urls);
++    expect(links.map((link) => link.textContent)).toEqual(urls);
++    expect(serializeEditorDoc(editor.state.doc).value).toBe(pasted);
++    const open = vi.spyOn(window, "open").mockReturnValue(null);
++    try {
++      await userEvent.click(links[1]!);
++      expect(open).toHaveBeenCalledExactlyOnceWith(urls[1], "_blank", "noopener,noreferrer");
++      expect(serializeEditorDoc(editor.state.doc).value).toBe(pasted);
++    } finally {
++      open.mockRestore();
++    }
++  },
++);
++
+ // regression: #25180 Tiptap's paste rules styled the pasted text a second time
+ it.each([
+   "Read https://example.com/_handle_/status/1 and open src/__test__.tsx",
+diff --git a/apps/web/src/components/ComposerPromptEditorTiptap.tsx b/apps/web/src/components/ComposerPromptEditorTiptap.tsx
+index d76758fd8814912f83fd36562b36f607374503f9..2d2c15701bfe61c7bbc76c644ee521ab352fa14b 100644
+--- a/apps/web/src/components/ComposerPromptEditorTiptap.tsx
++++ b/apps/web/src/components/ComposerPromptEditorTiptap.tsx
+@@ -142,6 +142,7 @@ import type { AssistantCitationSourceAnchor } from "~/lib/assistantTextSelection
+ import { Tooltip, TooltipPopup, TooltipTrigger } from "./ui/tooltip";
+ import { ComposerCodeBlockNodeView } from "./chat/ComposerCodeBlockNodeView";
+ import { resolveAssistantCitationCommentDismissal } from "./chat/assistantCitationCommentDismissal";
++import { ComposerWebLinks } from "./composerWebLinks";
+ import { composerCodeBlockHighlight } from "./composerCodeBlockHighlight";
+ import {
+   importPastedComposerText,
+@@ -1279,7 +1280,9 @@ function ComposerPromptEditorTiptapInner(
+ 
+   const editor = useEditor(
+     {
+-      extensions: richText ? RICH_TEXT_EXTENSIONS : PLAIN_TEXT_EXTENSIONS,
++      extensions: literalText
++        ? PLAIN_TEXT_EXTENSIONS
++        : [...(richText ? RICH_TEXT_EXTENSIONS : PLAIN_TEXT_EXTENSIONS), ComposerWebLinks],
+       content: buildDocJson(value, (name) => composerSkillMeta(skills, name), {
+         styling: richText,
+         literalText,
 diff --git a/apps/web/src/components/GitActionsControl.tsx b/apps/web/src/components/GitActionsControl.tsx
 index a7ab96d584a2652a3458675ec4d14213d5e7a159..26956f279f605275f451e460fdfdc829c38c0255 100644
 --- a/apps/web/src/components/GitActionsControl.tsx
@@ -17636,6 +17759,123 @@ index 2158174405acd05f31023a5d296d0c03a521f6b5..ac8b47e18a05ca3cd1b17372660c4013
      );
    }
    return (
+diff --git a/apps/web/src/components/chat/MarkdownExternalLink.browser.test.tsx b/apps/web/src/components/chat/MarkdownExternalLink.browser.test.tsx
+index dddd27389af994c5e15704ca401f152e67fd06f6..361a7ca761792762bc44ae051e867c927b55c178 100644
+--- a/apps/web/src/components/chat/MarkdownExternalLink.browser.test.tsx
++++ b/apps/web/src/components/chat/MarkdownExternalLink.browser.test.tsx
+@@ -16,10 +16,7 @@ it.each(["plain", "formatted"] as const)(
+             <tr>
+               <td>
+                 <a href={url}>
+-                  <MarkdownExternalLinkContent
+-                    host="github.com"
+-                    plainText={kind === "plain" ? url : null}
+-                  >
++                  <MarkdownExternalLinkContent plainText={kind === "plain" ? url : null}>
+                     <MarkdownLinkContext value>
+                       {url}
+                       {kind === "formatted" ? <strong> details</strong> : null}
+diff --git a/apps/web/src/components/chat/MarkdownExternalLink.tsx b/apps/web/src/components/chat/MarkdownExternalLink.tsx
+index 8370d99b1258d9195ac891b696e4e0aeaee37d68..b14b8a3c11c6af248c8a348e6c8d2f9fa65b42b1 100644
+--- a/apps/web/src/components/chat/MarkdownExternalLink.tsx
++++ b/apps/web/src/components/chat/MarkdownExternalLink.tsx
+@@ -1,50 +1,14 @@
+-import { faviconUrlForOrigin } from "@t3tools/shared/favicon";
+ import { GlobeIcon } from "lucide-react";
+-import { Children, memo, useState, type ReactNode } from "react";
++import { Children, type ReactNode } from "react";
+ 
+-import { sourceControlClients } from "@t3tools/client-runtime/source-control-clients";
+-
+-import { cn } from "../../lib/utils";
+-import { sourceControlIcon } from "../../sourceControlPresentation";
+-
+-// Inline-level and selectable: triple-click selection stops at block-level and select-none boxes.
+-const MARKDOWN_LINK_FAVICON_CLASS_NAME = "inline-block size-[14px] [vertical-align:-0.125em]";
+-
+-const failedFaviconHosts = new Set<string>();
+-
+-function sourceControlHostIcon(host: string): ReactNode {
+-  const definition = sourceControlClients.findByPublicDomain(host);
+-  if (definition === undefined) return null;
+-  const Icon = sourceControlIcon(definition);
+-  return <Icon className={MARKDOWN_LINK_FAVICON_CLASS_NAME} />;
+-}
+-
+-const MarkdownLinkFavicon = memo(function MarkdownLinkFavicon({ host }: { host: string }) {
+-  const [failedHost, setFailedHost] = useState<string | null>(null);
+-  const brandIcon = sourceControlHostIcon(host);
+-  const faviconUrl = brandIcon ? null : faviconUrlForOrigin(`https://${host}`);
++function WebLinkGlobe() {
+   return (
+-    <span className="ms-[0.25em] me-[0.2em]" aria-hidden>
+-      {brandIcon ? (
+-        brandIcon
+-      ) : faviconUrl === null || failedHost === host || failedFaviconHosts.has(host) ? (
+-        <GlobeIcon className={MARKDOWN_LINK_FAVICON_CLASS_NAME} />
+-      ) : (
+-        <img
+-          src={faviconUrl}
+-          alt=""
+-          loading="lazy"
+-          draggable={false}
+-          className={cn(MARKDOWN_LINK_FAVICON_CLASS_NAME, "rounded-sm")}
+-          onError={() => {
+-            failedFaviconHosts.add(host);
+-            setFailedHost(host);
+-          }}
+-        />
+-      )}
+-    </span>
++    <GlobeIcon
++      aria-hidden
++      className="ms-[0.25em] me-[0.2em] inline-block size-[1em] align-[-0.125em]"
++    />
+   );
+-});
++}
+ 
+ function leadingExternalLinkTextLength(text: string): number {
+   const protocol = /^(?:https?:\/\/)/i.exec(text)?.[0];
+@@ -67,11 +31,9 @@ function breakableExternalLinkText(text: string): ReactNode[] {
+ }
+ 
+ export function MarkdownExternalLinkContent({
+-  host,
+   plainText,
+   children,
+ }: {
+-  host: string;
+   plainText: string | null;
+   children: ReactNode;
+ }) {
+@@ -80,7 +42,7 @@ export function MarkdownExternalLinkContent({
+     return (
+       <>
+         <span className="whitespace-nowrap">
+-          <MarkdownLinkFavicon host={host} />
++          <WebLinkGlobe />
+           {plainText.slice(0, leadingLength)}
+         </span>
+         {breakableExternalLinkText(plainText.slice(leadingLength))}
+@@ -96,7 +58,7 @@ export function MarkdownExternalLinkContent({
+     return (
+       <>
+         <span className="whitespace-nowrap">
+-          <MarkdownLinkFavicon host={host} />
++          <WebLinkGlobe />
+           {firstChild.slice(0, leadingLength)}
+         </span>
+         {breakableExternalLinkText(firstChild.slice(leadingLength))}
+@@ -108,7 +70,7 @@ export function MarkdownExternalLinkContent({
+   return (
+     <>
+       <span className="[overflow-wrap:anywhere]">
+-        <MarkdownLinkFavicon host={host} />
++        <WebLinkGlobe />
+         {firstChild}
+       </span>
+       {childNodes.slice(1)}
 diff --git a/apps/web/src/components/chat/MessagesTimeline.browser.test.tsx b/apps/web/src/components/chat/MessagesTimeline.browser.test.tsx
 index 222f498e7123a6980a619180841d6da63814bdf7..34640f2c7705b70386adb971d573722e9b50a9e8 100644
 --- a/apps/web/src/components/chat/MessagesTimeline.browser.test.tsx
@@ -24815,6 +25055,84 @@ index 08b362b866e1af5391f2393b7423d61772e49da7..1377ce8ba00b77fbfe9ee0ce515338cd
    };
  
    const removeComposerImage = (imageId: string) => {
+diff --git a/apps/web/src/components/composerWebLinks.ts b/apps/web/src/components/composerWebLinks.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..60cd1d05dec7c2382c18fa6156431f645eed9e33
+--- /dev/null
++++ b/apps/web/src/components/composerWebLinks.ts
+@@ -0,0 +1,72 @@
++import { Extension } from "@tiptap/core";
++import type { Node } from "@tiptap/pm/model";
++import { Plugin, PluginKey } from "@tiptap/pm/state";
++import { Decoration, DecorationSet } from "@tiptap/pm/view";
++
++const key = new PluginKey<DecorationSet>("composerWebLinks");
++
++function decorateWebLinks(doc: Node) {
++  const decorations: Decoration[] = [];
++  doc.descendants((node, pos) => {
++    if (node.type.spec.code || node.marks.some((mark) => mark.type.spec.code)) return false;
++    if (!node.isText || !node.text) return;
++    for (const match of node.text.matchAll(
++      /(?:https?:\/\/|\bwww\.)[^\s<>"\x60，。；！？、（）【】《》“”]+/giu,
++    )) {
++      let url = match[0].replace(/[.,;:!?']+$/u, "");
++      // Keep balanced parentheses in page names and discard prose delimiters.
++      for (const [open, close] of [
++        ["(", ")"],
++        ["[", "]"],
++      ] as const) {
++        if (!url.endsWith(close)) continue;
++        const excess = url.split(close).length - url.split(open).length;
++        for (let i = 0; i < excess && url.endsWith(close); i++) url = url.slice(0, -1);
++      }
++      const href = /^www\./iu.test(url) ? "http://" + url : url;
++      if (!URL.canParse(href)) continue;
++      const from = pos + match.index;
++      decorations.push(
++        Decoration.inline(from, from + url.length, {
++          nodeName: "a",
++          class: "composer-web-link",
++          href,
++          target: "_blank",
++          rel: "noopener noreferrer",
++        }),
++      );
++    }
++  });
++  return DecorationSet.create(doc, decorations);
++}
++
++// Decorations keep the editor's text offsets, clipboard and sent prompt verbatim.
++export const ComposerWebLinks = Extension.create({
++  name: "composerWebLinks",
++  addProseMirrorPlugins() {
++    return [
++      new Plugin({
++        key,
++        state: {
++          init: (_, state) => decorateWebLinks(state.doc),
++          apply: (tr, previous) => (tr.docChanged ? decorateWebLinks(tr.doc) : previous),
++        },
++        props: {
++          decorations: (state) => key.getState(state),
++          handleDOMEvents: {
++            click: (view, event) => {
++              const link =
++                event.target instanceof Element
++                  ? event.target.closest<HTMLAnchorElement>("a.composer-web-link")
++                  : null;
++              if (!link || !view.state.selection.empty || event.shiftKey) return false;
++              event.preventDefault();
++              window.open(link.href, "_blank", "noopener,noreferrer");
++              return true;
++            },
++          },
++        },
++      }),
++    ];
++  },
++});
 diff --git a/apps/web/src/components/files/ArtifactLibrary.browser.test.tsx b/apps/web/src/components/files/ArtifactLibrary.browser.test.tsx
 new file mode 100644
 index 0000000000000000000000000000000000000000..042b52d2857cb4ead7cdde103e9f557f11cf439f
@@ -53839,10 +54157,41 @@ index 4d6210cc5e6d04990157c1c154adbe20fd976806..19b609c6b606ea065c374013885cae66
    "23be753133ae6950": "会话",
    "0001ae5846061bb6": "{machine} 上的会话",
 diff --git a/apps/web/src/index.css b/apps/web/src/index.css
-index 6ce3f831c9ea9f94efe50e72081c3adac8b07acc..a5253cd889949dd44f99b78c39cde6c0a74effe7 100644
+index 6ce3f831c9ea9f94efe50e72081c3adac8b07acc..fd67e9608e321870da940e8a5a62b1336df2d823 100644
 --- a/apps/web/src/index.css
 +++ b/apps/web/src/index.css
-@@ -89,6 +89,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
+@@ -2,6 +2,30 @@
+ @layer theme, base, clerk, components, utilities;
+ @import "tailwindcss";
+ 
++.composer-web-link,
++.user-message-markdown a:is([href^="http://" i], [href^="https://" i]) {
++  color: light-dark(#255dc3, #8dbaff);
++  overflow-wrap: anywhere;
++}
++.composer-web-link {
++  cursor: pointer;
++}
++.composer-web-link:hover,
++.composer-web-link:focus-visible {
++  text-decoration: underline;
++}
++.composer-web-link::before {
++  content: "";
++  display: inline-block;
++  width: 1em;
++  height: 1em;
++  margin-inline-end: 0.2em;
++  vertical-align: -0.125em;
++  background-color: currentColor;
++  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a16 16 0 0 1 0 20 16 16 0 0 1 0-20Z'/%3E%3C/svg%3E")
++    center / contain no-repeat;
++}
++
+ @custom-variant dark (&:is(.dark, .dark *));
+ @custom-variant light (&:not(.dark, .dark *));
+ /* Window Controls Overlay: active when Electron exposes native titlebar control geometry. */
+@@ -89,6 +113,7 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
  }
  
  :root {
@@ -53850,7 +54199,7 @@ index 6ce3f831c9ea9f94efe50e72081c3adac8b07acc..a5253cd889949dd44f99b78c39cde6c0
    --app-scrollbar-width: 6px;
    --appearance-contrast-base: 100%;
    --appearance-contrast-boost: 0%;
-@@ -2657,6 +2658,10 @@ code {
+@@ -2657,6 +2682,10 @@ code {
  }
  
  @layer components {
@@ -53861,14 +54210,22 @@ index 6ce3f831c9ea9f94efe50e72081c3adac8b07acc..a5253cd889949dd44f99b78c39cde6c0
    .chat-composer-lane {
      padding-inline-start: calc(
        env(safe-area-inset-left) + 0.75rem + var(--chat-lane-inset-start, 0px)
-@@ -2713,3 +2718,7 @@ code {
+@@ -2713,3 +2742,15 @@ code {
  .messages-timeline-scroll:focus-visible {
    outline: none;
  }
 +
-+[data-sidebar="content"] { font-family: var(--custom-sidebar-font, var(--font-sans)); }
-+[data-sidebar="content"] [data-thread-item] { margin-block-end: var(--custom-sidebar-gap, 0px); }
-+:root[data-sidebar-sized] [data-sidebar="content"] :is([data-sidebar-row], [data-sidebar-row] .truncate, [data-sidebar="menu-button"]) { font-size: var(--custom-sidebar-size); }
++[data-sidebar="content"] {
++  font-family: var(--custom-sidebar-font, var(--font-sans));
++}
++[data-sidebar="content"] [data-thread-item] {
++  margin-block-end: var(--custom-sidebar-gap, 0px);
++}
++:root[data-sidebar-sized]
++  [data-sidebar="content"]
++  :is([data-sidebar-row], [data-sidebar-row] .truncate, [data-sidebar="menu-button"]) {
++  font-size: var(--custom-sidebar-size);
++}
 diff --git a/apps/web/src/rightPanelStore.test.ts b/apps/web/src/rightPanelStore.test.ts
 index 32dd581430cb29fff5bc319119ae8805e6ab8715..3bdb092cb94b9f0f6d38e549c988f4e0ee5114d4 100644
 --- a/apps/web/src/rightPanelStore.test.ts
