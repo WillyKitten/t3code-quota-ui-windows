@@ -1,0 +1,54 @@
+name: Publish Windows win.46
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-win46.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.event.before == '0136546a0a3fb2a0e0d21b845e4577adfccc77ac'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE: 84d1f8ea984d7ba2b6dc687444bb867e42db69be
+      TAG: v0.1.12-win.46
+    steps:
+      - name: Verify and publish the Windows installer
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$SOURCE"
+          archive=T3Code-Beta-Quota-0.1.12-win.46-Windows-x64.zip
+          setup=Install-Windows-win.46.cmd
+          for file in "$archive" "$setup" SHA256SUMS.txt; do
+            curl --fail --silent --show-error --location --retry 3 "$base/$file" --output "$file"
+          done
+          printf '%s  %s\n' '83edc159f64bc3fd32c091de723ec2b8b7180a108ec00d30150a2c4b028c8c80' "$archive" | sha256sum --check
+          printf '%s  %s\n' '0e76c1d33673a9930cc1b754e62141588935b204fad9884406c60f03077c3bf5' "$setup" | sha256sum --check
+          printf '%s  %s\n' '319ba95199af06f1c6bffeb32e0b10b302c3d00202223d3ea8ed0d6f59ab7f06' SHA256SUMS.txt | sha256sum --check
+          grep -F "  $archive" SHA256SUMS.txt | sha256sum --check
+          cat > notes.md <<'NOTES'
+          适用于已安装 Windows x64 T3 Code (Beta) 0.1.12 或兼容社区版的电脑。
+          
+          - 两台 T3 Connect 设备使用同一 Antigravity 账号时，额度栏会根据已有账号标识合并显示。
+          - 自动和手动刷新均已停用原来的 Google 内部额度查询。可信的历史读数附有原记录时间，实时额度可在 Antigravity 官方客户端输入 `/usage` 查看。
+          - 包含 win.45 的界面翻译性能优化。
+          
+          **安装或更新**　下载 `Install-Windows-win.46.cmd` 并运行，或将以下一行复制到 Windows PowerShell。安装器会校验 ZIP 的 SHA-256 和本机版本。T3 正在运行时，按提示保存工作、从系统托盘退出并按回车。看到 `Installed: v0.1.12-win.46.` 表示版本已确认。
+          
+          ```powershell
+          $f=Join-Path $env:TEMP 'Install-Windows-win.46.cmd'; Invoke-WebRequest -UseBasicParsing -ErrorAction Stop 'https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.46/Install-Windows-win.46.cmd' -OutFile $f; if ((Get-FileHash -LiteralPath $f).Hash -ne '0e76c1d33673a9930cc1b754e62141588935b204fad9884406c60f03077c3bf5') { throw '安装器校验失败' }; & $f --no-pause
+          ```
+          
+          离线安装可下载完整 ZIP，核对 SHA256SUMS.txt 后解压并运行 `Install-Beta.cmd`。需要还原时使用同一包内的 `Restore-Beta.cmd`。
+          NOTES
+          gh release create "$TAG" "$archive" "$setup" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --draft --title "T3 Code Beta · Windows x64 · win.46" --notes-file notes.md
+          draft_id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId -q .databaseId)
+          gh api "repos/$GITHUB_REPOSITORY/releases/$draft_id/assets" > assets.json
+          for file in "$archive" "$setup" SHA256SUMS.txt; do
+            digest="sha256:$(sha256sum "$file" | cut -d' ' -f1)"
+            jq -e --arg name "$file" --arg digest "$digest" 'any(.[]; .name == $name and .state == "uploaded" and .digest == $digest)' assets.json >/dev/null
+          done
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
