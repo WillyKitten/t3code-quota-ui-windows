@@ -2,9 +2,13 @@
 
 在现有的 **Windows x64 T3 Code (Beta) 0.1.12** 中查看模型配额、重置时间、上下文和缓存用量。标准浅色外观下，右侧会话看板使用更大的字体、行距和分区留白，宽窗口下自动加宽。会话继续使用 Beta 原有的数据目录和开始菜单入口。
 
-**[一键安装 win.44（Windows x64）](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.44/Install-Windows-win.44.cmd)** · [下载完整 ZIP](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.44/T3Code-Beta-Quota-0.1.12-win.44-Windows-x64.zip) · [SHA-256](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.44/SHA256SUMS.txt)
+**[一键安装 win.46（Windows x64）](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.46/Install-Windows-win.46.cmd)** · [下载完整 ZIP](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.46/T3Code-Beta-Quota-0.1.12-win.46-Windows-x64.zip) · [SHA-256](https://github.com/WillyKitten/t3code-quota-ui-windows/releases/download/v0.1.12-win.46/SHA256SUMS.txt)
 
-适用于已装官方 Windows x64 T3 Code (Beta) 0.1.12 或其兼容社区版的电脑。双击下载的 `Install-Windows-win.44.cmd`，它会下载完整 ZIP、核对 SHA-256 和本机版本。按提示保存工作并从系统托盘退出 T3 Code，等待安装器显示 `Installed: v0.1.12-win.44.`。
+适用于已装官方 Windows x64 T3 Code (Beta) 0.1.12 或其兼容社区版的电脑。双击下载的 `Install-Windows-win.46.cmd`，它会下载完整 ZIP、核对 SHA-256 和本机版本。按提示保存工作并从系统托盘退出 T3 Code，等待安装器显示 `Installed: v0.1.12-win.46.`。
+
+win.46 的额度栏会按已有账号标识合并 T3 Connect 设备上的同一 Antigravity 账号。打开额度栏、手动刷新和自动刷新均已停用旧的 Google 内部额度查询。已有可信读数会显示原记录时间，实时额度可在 Antigravity 官方客户端输入 `/usage` 查看。两台电脑都安装 win.46 后，各自的旧版后台查询才会全部停用。
+
+此版本也包含 win.45 的界面翻译性能优化。
 
 win.44 中，粘贴到聊天输入框的网页地址会显示为带地球图标的蓝色链接，可直接点击。发送后保留原网址与地球图标，长地址可自动换行。
 
